@@ -5,93 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Sempat Tak?</title>
 <style>
+  /* ==================================================================
+     Rupa: bahan cetak harian Malaysia — papan tanda kedai runcit yang
+     dicat tangan, dan buku tulis sekolah. Warna enamel rata, garis
+     luar dakwat, bayang keras tersasar seperti cetakan tak tepat.
+     ================================================================== */
   :root{
-    --krim:#F7EADA;
-    --krim-2:#EFDCC6;
-    --bata:#C1663F;
-    --bata-gelap:#9C4F30;
-    --kayu:#8B5E3C;
-    --kayu-gelap:#6B4529;
-    --hijau:#4A7C59;
-    --hijau-muda:#7BA67F;
-    --amber:#E09B3D;
-    --merah:#C4553F;
-    --biru:#5B7C99;
-    --teks:#2E2A25;
-    --teks-lembut:#6E655A;
-    --kertas:#FBF5EC;
-    --garis:#D9C9B4;
-    --bayang:rgba(46,42,37,.14);
+    --dakwat:#16181C;        /* hitam dakwat, bukan hitam kebiruan */
+    --kertas:#EDE7D8;        /* manila buku tulis */
+    --krim:#E4DCC9;          /* manila lebih gelap */
+    --krim-2:#D3C8AE;
+    --merah:#D1352B;         /* merah papan tanda pasar malam */
+    --merah-gelap:#A32720;
+    --kuning:#E8A813;        /* kuning kunyit / teksi */
+    --hijau:#1F6B4A;         /* hijau pagar sekolah */
+    --hijau-muda:#3E8F68;
+    --biru:#2E5C8A;          /* biru garis tepi buku tulis */
+    --kayu:#8A6A45;
+    --kayu-gelap:#2B2622;    /* kayu gelap = hampir dakwat */
+    --garis:#B9AC8E;
+    --teks:#16181C;
+    --teks-lembut:#5E5847;
+    /* alias lama supaya lukisan rumah terus berfungsi */
+    --bata:var(--merah);
+    --bata-gelap:var(--merah-gelap);
+    --amber:var(--kuning);
+    --bayang:rgba(22,24,28,.9);
+    --padat:"Arial Narrow","Helvetica Neue Condensed","Liberation Sans Narrow",
+            "Nimbus Sans Narrow",sans-serif-condensed,"Roboto Condensed",sans-serif;
+    --badan:ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
-    background:#241F1A;
+    font-family:var(--badan);
+    background:var(--dakwat);
     color:var(--teks);
     overscroll-behavior:none;
     -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+
+  /* kertas: bintik halus + garis buku tulis, supaya tak rata macam skrin */
   .wrap{
     max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;
-    background:var(--kertas);position:relative;
-    display:flex;flex-direction:column;
-    box-shadow:0 0 60px rgba(0,0,0,.5);
+    background-color:var(--kertas);
+    background-image:
+      repeating-linear-gradient(180deg,rgba(46,92,138,.055) 0 1px,transparent 1px 26px),
+      radial-gradient(rgba(22,24,28,.05) .6px,transparent .6px);
+    background-size:auto,4px 4px;
+    position:relative;display:flex;flex-direction:column;
   }
 
   /* ---------- SKRIN TAJUK ---------- */
   .skrin{display:none;flex-direction:column;flex:1;}
   .skrin.on{display:flex;}
 
-  #tajuk{padding:22px 22px 30px;justify-content:flex-start;gap:0;overflow-y:auto;
-    background:linear-gradient(170deg,#2E2A25 0%,#4A3B2E 48%,#8B5E3C 100%);color:var(--krim);}
-  .tajuk-art{display:block;margin:0 auto 14px;width:122px;max-width:122px;height:auto;flex:0 0 auto;}
-  #tajuk h1{font-size:37px;margin:0;letter-spacing:-1px;font-weight:800;line-height:1;}
-  #tajuk .sub{color:#E8D5BC;font-size:14.5px;margin:9px auto 20px;line-height:1.5;}
-  .soal{margin-bottom:15px;}
-  .soal-label{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:#C9B298;margin-bottom:8px;font-weight:700;}
-  .pilih{display:flex;flex-direction:column;gap:8px;}
+  #tajuk{padding:22px 20px 30px;justify-content:flex-start;overflow-y:auto;
+    background:var(--dakwat);color:var(--kertas);}
+  .tajuk-art{display:block;margin:0 auto 16px;width:134px;max-width:134px;height:auto;flex:0 0 auto;}
+  #tajuk h1{font-family:var(--padat);font-size:58px;margin:0;line-height:.86;
+    font-weight:700;letter-spacing:-.5px;text-transform:uppercase;color:var(--kuning);
+    text-shadow:3px 3px 0 var(--merah);}
+  #tajuk .sub{color:#B5AE9A;font-size:14.5px;margin:12px auto 22px;line-height:1.5;max-width:30em;}
+  .soal{margin-bottom:16px;}
+  .soal-label{font-size:13px;color:var(--kuning);margin-bottom:7px;font-weight:700;}
+  .pilih{display:flex;flex-direction:column;gap:7px;}
   .opt{
-    background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);
-    border-radius:13px;padding:13px 15px;text-align:left;color:var(--krim);
-    font-size:15px;transition:.15s;line-height:1.35;
+    background:transparent;border:2px solid #4A463C;border-radius:2px;
+    padding:12px 14px;text-align:left;color:var(--kertas);font-size:15px;line-height:1.35;
+    transition:.12s;
   }
-  .opt small{display:block;color:#BFA98F;font-size:12.5px;margin-top:3px;}
-  .opt.pilihan{background:var(--amber);border-color:var(--amber);color:#2E2A25;}
-  .opt.pilihan small{color:#6B4A1A;}
-  .nama-baris{display:flex;gap:8px;}
+  .opt small{display:block;color:#9A9382;font-size:12.5px;margin-top:3px;}
+  .opt.pilihan{background:var(--kuning);border-color:var(--kuning);color:var(--dakwat);
+    box-shadow:4px 4px 0 var(--merah);}
+  .opt.pilihan small{color:#6B4B05;}
+  .nama-baris{display:flex;gap:7px;}
   .nama-baris input{
-    flex:1;min-width:0;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);
-    border-radius:11px;padding:12px 13px;color:var(--krim);font-size:15px;font-family:inherit;
+    flex:1;min-width:0;background:var(--kertas);border:2px solid var(--dakwat);border-radius:2px;
+    padding:11px 12px;color:var(--dakwat);font-size:16px;font-family:var(--badan);font-weight:600;
   }
-  .nama-baris input::placeholder{color:#A8957E;}
-  .nama-baris input:focus{outline:none;border-color:var(--amber);}
+  .nama-baris input::placeholder{color:#908A77;font-weight:400;}
+  .nama-baris input:focus{outline:3px solid var(--kuning);outline-offset:1px;}
   .mula{
-    width:100%;background:var(--amber);color:#2E2A25;font-weight:800;font-size:17px;
-    padding:16px;border-radius:13px;margin-top:8px;letter-spacing:.2px;
+    width:100%;background:var(--merah);color:#fff;font-family:var(--padat);
+    font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.5px;
+    padding:14px;border-radius:2px;margin-top:10px;box-shadow:5px 5px 0 var(--kuning);
   }
-  .mula:active{transform:translateY(1px);}
+  .mula:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--kuning);}
 
-  /* ---------- KEPALA ---------- */
+  /* ---------- KEPALA: papan tanda ---------- */
   .kepala{
-    display:flex;align-items:center;gap:10px;padding:9px 14px;
-    background:var(--teks);color:var(--krim);font-size:13px;flex:0 0 auto;
+    display:flex;align-items:baseline;gap:9px;padding:7px 13px 8px;
+    background:var(--dakwat);color:var(--kertas);flex:0 0 auto;
+    border-bottom:3px solid var(--merah);
   }
-  .kepala .hari{font-weight:800;font-size:15px;}
-  .kepala .fasa{color:#B9AA98;flex:1;}
-  .kepala .duit{font-weight:800;font-size:15px;color:#9ED5A8;font-variant-numeric:tabular-nums;}
-  .kepala .duit.kurang{color:#F0998A;}
+  .kepala .hari{font-family:var(--padat);font-weight:700;font-size:23px;
+    text-transform:uppercase;letter-spacing:.3px;line-height:1;}
+  .kepala .fasa{color:#8E8878;flex:1;font-size:13px;}
+  .kepala .duit{font-family:var(--padat);font-weight:700;font-size:23px;line-height:1;
+    color:var(--kuning);font-variant-numeric:tabular-nums;}
+  .kepala .duit.kurang{color:var(--merah);}
 
   /* ---------- RUMAH ---------- */
-  .rumah-kotak{position:relative;flex:0 0 auto;background:linear-gradient(180deg,#A9C4D4 0%,#CFDCE0 62%,#C3CDAF 100%);
-    transition:background .8s;}
-  .rumah-kotak.petang{background:linear-gradient(180deg,#E5A66B 0%,#EBC093 55%,#BFAE8C 100%);}
-  .rumah-kotak.malam{background:linear-gradient(180deg,#2B3A52 0%,#48566B 60%,#4A4B44 100%);}
+  .rumah-kotak{position:relative;flex:0 0 auto;border-bottom:3px solid var(--dakwat);
+    background:#8FA9B8;transition:background .8s;}
+  .rumah-kotak.petang{background:#D98F4A;}
+  .rumah-kotak.malam{background:#2C3A4F;}
   svg.rumah{display:block;width:100%;height:auto;}
   svg.lapis-watak{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .bisik{
+    position:absolute;left:0;right:0;bottom:0;padding:6px 13px 7px;
+    background:var(--dakwat);color:var(--kertas);font-size:12.5px;line-height:1.35;
+    text-align:center;min-height:28px;
+  }
 
-  /* ---- watak: gerak beransur antara stesen ---- */
+  /* ---------- watak ---------- */
   .watak{transition:transform 1s cubic-bezier(.42,0,.2,1);}
   .watak.laju{transition:transform .5s cubic-bezier(.42,0,.2,1);}
   .watak.pergi{opacity:0;transition:transform 1s cubic-bezier(.42,0,.2,1),opacity .5s .3s;}
@@ -102,12 +131,31 @@
   .watak.jalan .tgn-b{animation:ayun .42s ease-in-out infinite;}
   .watak .tgn{transform-box:fill-box;transform-origin:50% 8%;}
   .watak.buat .tgn-b{animation:kerjakan .55s ease-in-out infinite;}
-  .watak.tidur{opacity:.95;}
   @keyframes langkah{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
   @keyframes ayun{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
   @keyframes kerjakan{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(44deg)}}
+  .watak.laju .kaki-a,.watak.laju .kaki-b{animation-duration:.2s!important;}
 
-  /* ---- rumah yang hidup ---- */
+  #anakPagi{transition:transform .95s cubic-bezier(.42,0,.2,1);}
+  .aksi-tidur > g{transform:rotate(-78deg) translate(-9px,-13px);}
+  .aksi-bangun > g{animation:bangun .9s ease-out forwards;}
+  @keyframes bangun{0%{transform:rotate(-78deg) translate(-9px,-13px)}
+    70%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+  .aksi-mandi > g{animation:gosok .5s ease-in-out infinite;}
+  @keyframes gosok{0%,100%{transform:translateX(-1.6px)}50%{transform:translateX(1.6px)}}
+  .aksi-makan .tgn-b{transform-box:fill-box;transform-origin:50% 8%;
+    animation:suap .7s ease-in-out infinite;}
+  @keyframes suap{0%,100%{transform:rotate(0)}50%{transform:rotate(-96deg)}}
+  .aksi-tukar > g{animation:tukarBaju .45s ease-in-out infinite;}
+  @keyframes tukarBaju{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.9)}}
+  .aksi-kemas .tgn-b{transform-box:fill-box;transform-origin:50% 8%;
+    animation:kerjakan .5s ease-in-out infinite;}
+  .titis{animation:jatuh .55s linear infinite;}
+  .titis-1{animation-delay:.18s}.titis-2{animation-delay:.36s}
+  @keyframes jatuh{0%{opacity:0;transform:translateY(-6px)}
+    30%{opacity:.9}100%{opacity:0;transform:translateY(8px)}}
+  #airPancur,#wapSarapan,#begAtasRak,#selimut{transition:opacity .35s;}
+
   .kipas-bilah{transform-box:fill-box;transform-origin:center;animation:pusing .62s linear infinite;}
   @keyframes pusing{to{transform:rotate(360deg)}}
   .tv-cahaya{animation:kelip 2.6s steps(1) infinite;}
@@ -123,186 +171,224 @@
   @keyframes lalu{0%{transform:translateX(-70px)}100%{transform:translateX(470px)}}
   .ekor-kucing{transform-box:fill-box;transform-origin:0% 100%;animation:ekor 2.3s ease-in-out infinite;}
   @keyframes ekor{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(22deg)}}
-  @media (prefers-reduced-motion:reduce){
-    .kipas-bilah,.tv-cahaya,.wap,.lalu-lalang,.ekor-kucing,
-    .watak.jalan .kaki-a,.watak.jalan .kaki-b,.watak.jalan .tgn-a,
-    .watak.jalan .tgn-b,.watak.buat .tgn-b{animation:none;}
-    .watak{transition:none;}
-  }
-  .bisik{
-    position:absolute;left:0;right:0;bottom:0;padding:7px 14px 8px;
-    background:linear-gradient(transparent,rgba(46,42,37,.82) 42%);
-    color:#F2E6D5;font-size:12.5px;line-height:1.4;text-align:center;min-height:30px;
-  }
 
-  /* ---------- METER ---------- */
-  .meter-jalur{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--garis);flex:0 0 auto;}
-  .meter{background:var(--kertas);padding:7px 5px 8px;text-align:center;}
-  .meter .nm{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--teks-lembut);font-weight:700;
+  /* ---------- METER: kotak tanda borang ---------- */
+  .meter-jalur{display:grid;grid-template-columns:repeat(4,1fr);gap:0;flex:0 0 auto;
+    border-bottom:3px solid var(--dakwat);background:var(--dakwat);}
+  .meter{background:var(--krim);padding:6px 6px 7px;text-align:left;
+    border-right:2px solid var(--dakwat);}
+  .meter:last-child{border-right:0;}
+  .meter .nm{font-size:10.5px;color:var(--teks-lembut);font-weight:700;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .bar{height:6px;background:var(--krim-2);border-radius:3px;margin-top:5px;overflow:hidden;}
-  .bar i{display:block;height:100%;border-radius:3px;transition:width .45s,background .45s;}
+  .petak{display:flex;gap:2px;margin-top:5px;}
+  .petak i{flex:1;height:9px;background:var(--krim-2);border:1.5px solid var(--dakwat);}
 
   /* ---------- BADAN ---------- */
-  .badan{flex:1;overflow-y:auto;padding:12px 14px 20px;-webkit-overflow-scrolling:touch;}
-  .blok-tajuk{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px;}
-  .blok-tajuk h2{font-size:17px;margin:0;font-weight:800;letter-spacing:-.3px;}
+  .badan{flex:1;overflow-y:auto;padding:13px 13px 22px;-webkit-overflow-scrolling:touch;}
+  .blok-tajuk{display:flex;align-items:baseline;gap:8px;margin:0 0 11px;
+    border-bottom:2px solid var(--dakwat);padding-bottom:5px;}
+  .blok-tajuk h2{font-family:var(--padat);font-size:26px;margin:0;font-weight:700;
+    text-transform:uppercase;letter-spacing:.2px;line-height:1;}
   .blok-tajuk span{font-size:12.5px;color:var(--teks-lembut);margin-left:auto;font-weight:700;}
 
-  /* siapa */
-  .siapa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .siapa{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
   .kad-org{
-    border:1.5px solid var(--garis);border-radius:12px;padding:9px 10px;background:#fff;
-    text-align:left;transition:.15s;position:relative;
+    border:2px solid var(--dakwat);border-radius:2px;padding:8px 9px;background:var(--kertas);
+    text-align:left;transition:.12s;
   }
-  .kad-org.aktif{border-color:var(--amber);background:#FFF8EB;box-shadow:0 0 0 2.5px rgba(224,155,61,.22);}
-  .kad-org.kosong{opacity:.42;}
-  .kad-org .on{font-weight:800;font-size:14.5px;display:block;}
+  .kad-org.aktif{background:var(--kuning);box-shadow:4px 4px 0 var(--dakwat);}
+  .kad-org.kosong{opacity:.4;}
+  .kad-org .on{font-weight:800;font-size:15px;display:block;}
   .kad-org .pk{font-size:11.5px;color:var(--teks-lembut);margin-top:1px;}
+  .kad-org.aktif .pk{color:#6B4B05;}
   .kad-org .tok{display:flex;gap:3px;margin-top:6px;}
-  .tok i{width:13px;height:13px;border-radius:50%;background:var(--krim-2);display:block;}
-  .tok i.ada{background:var(--amber);}
+  .tok i{width:12px;height:12px;background:transparent;border:2px solid var(--dakwat);display:block;}
+  .tok i.ada{background:var(--merah);}
 
-  /* tugas */
-  .tugas-senarai{display:flex;flex-direction:column;gap:7px;}
+  /* tugas: baris atas kertas bergaris, bukan kad serupa */
+  .tugas-senarai{border-top:2px solid var(--dakwat);}
   .tugas{
     display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-    background:#fff;border:1.5px solid var(--garis);border-radius:12px;padding:10px 12px;transition:.13s;
+    background:transparent;border:0;border-bottom:1.5px solid var(--garis);
+    padding:9px 4px 9px 10px;transition:.1s;position:relative;
   }
-  .tugas:active{transform:scale(.985);}
-  .tugas.tak{opacity:.36;}
-  .tugas .ikon{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;font-size:17px;
-    background:var(--krim);border-radius:9px;}
+  .tugas:before{content:"";position:absolute;left:3px;top:0;bottom:0;
+    width:2px;background:var(--merah);opacity:.45;}
+  .tugas:active{background:var(--krim);}
+  .tugas .ikon{width:30px;height:30px;flex:0 0 auto;display:grid;place-items:center;}
+  .tugas .ikon svg{width:26px;height:26px;display:block;}
   .tugas .isi{flex:1;min-width:0;}
-  .tugas .jt{font-weight:700;font-size:14.5px;display:block;line-height:1.25;}
+  .tugas .jt{font-weight:700;font-size:15px;display:block;line-height:1.2;}
   .tugas .ks{font-size:11.5px;color:var(--teks-lembut);margin-top:2px;line-height:1.3;}
-  .tugas .tag{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:20px;flex:0 0 auto;
-    background:var(--krim-2);color:var(--kayu-gelap);white-space:nowrap;}
-  .tugas .tag.wang{background:#DFF0E2;color:#2F6B3C;}
-  .tugas .tag.amaran{background:#FBE2DC;color:#9C3A26;}
+  .tugas .tag{font-size:11px;font-weight:800;padding:2px 6px;flex:0 0 auto;
+    border:1.5px solid var(--dakwat);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .tugas .tag.wang{background:var(--hijau);color:#fff;border-color:var(--hijau);}
+  .tugas .tag.amaran{background:var(--merah);color:#fff;border-color:var(--merah);}
+  .tugas.tak{opacity:.32;}
+  .tugas.tak:before{opacity:.15;}
 
-  .nota{background:var(--krim);border-left:3px solid var(--amber);border-radius:0 9px 9px 0;
-    padding:9px 12px;font-size:13px;line-height:1.45;color:var(--kayu-gelap);margin-bottom:11px;}
+  .nota{background:var(--krim);border-left:5px solid var(--kuning);
+    padding:9px 11px;font-size:13.5px;line-height:1.45;margin-bottom:9px;}
+  .nota b{font-weight:800;}
 
   .teruskan{
-    width:100%;background:var(--hijau);color:#fff;font-weight:800;font-size:16px;
-    padding:15px;border-radius:12px;margin-top:14px;letter-spacing:.2px;
+    width:100%;background:var(--hijau);color:#fff;font-family:var(--padat);
+    font-weight:700;font-size:23px;text-transform:uppercase;letter-spacing:.4px;
+    padding:13px;border-radius:2px;margin-top:13px;box-shadow:4px 4px 0 var(--dakwat);
   }
-  .teruskan:disabled{background:var(--garis);color:#9A8E7E;}
-  .teruskan.kuning{background:var(--amber);color:#2E2A25;}
+  .teruskan:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--dakwat);}
+  .teruskan:disabled{background:var(--krim-2);color:#7E7765;box-shadow:none;}
+  .teruskan.kuning{background:var(--kuning);color:var(--dakwat);}
 
-  /* log */
-  .log{margin-top:16px;border-top:1px dashed var(--garis);padding-top:11px;}
-  .log h3{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--teks-lembut);margin:0 0 7px;}
-  .log p{margin:0 0 5px;font-size:13px;line-height:1.45;color:var(--teks-lembut);padding-left:13px;position:relative;}
-  .log p:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--garis);}
-  .log p.baik:before{background:var(--hijau-muda);}
+  .log{margin-top:15px;border-top:2px solid var(--dakwat);padding-top:9px;}
+  .log h3{font-size:12px;color:var(--teks-lembut);margin:0 0 7px;font-weight:800;}
+  .log p{margin:0 0 5px;font-size:13px;line-height:1.45;color:var(--teks-lembut);
+    padding-left:14px;position:relative;}
+  .log p:before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;
+    background:var(--garis);}
+  .log p.baik:before{background:var(--hijau);}
   .log p.buruk:before{background:var(--merah);}
 
   /* ---------- MINIGAME ---------- */
-  #kelam{position:fixed;inset:0;z-index:60;background:#241F1A;display:none;
+  #kelam{position:fixed;inset:0;z-index:60;background:var(--dakwat);display:none;
     flex-direction:column;align-items:center;}
   #kelam.on{display:flex;}
   .kelam-dlm{max-width:460px;width:100%;flex:1;display:flex;flex-direction:column;
-    background:linear-gradient(180deg,#3C3228 0%,#5A4634 100%);padding:14px 14px 18px;}
-  .jam-kotak{flex:0 0 auto;margin-bottom:12px;}
-  .jam-atas{display:flex;align-items:baseline;gap:8px;color:var(--krim);margin-bottom:7px;}
-  .jam-atas b{font-size:19px;letter-spacing:-.3px;}
-  .jam-atas span{font-size:12.5px;color:#C0AC94;margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;}
-  .jam-bar{height:9px;background:rgba(0,0,0,.3);border-radius:5px;overflow:hidden;}
-  .jam-bar i{display:block;height:100%;background:var(--hijau-muda);transition:width .1s linear,background .3s;}
+    background:var(--dakwat);padding:11px 11px 14px;}
+  .jam-kotak{flex:0 0 auto;margin-bottom:9px;}
+  .jam-atas{display:flex;align-items:baseline;gap:8px;color:var(--kertas);margin-bottom:6px;}
+  .jam-atas b{font-family:var(--padat);font-size:24px;text-transform:uppercase;line-height:1;}
+  .jam-atas span{font-family:var(--padat);font-size:22px;color:var(--kuning);margin-left:auto;
+    font-variant-numeric:tabular-nums;line-height:1;}
+  .jam-bar{height:11px;background:#2E2C27;border:2px solid #4A463C;}
+  .jam-bar i{display:block;height:100%;background:var(--kuning);transition:width .1s linear;}
   .jam-bar i.bahaya{background:var(--merah);}
-  .pentas-pagi{flex:0 0 auto;margin-bottom:11px;border-radius:12px;overflow:hidden;
-    background:linear-gradient(180deg,#6D5C47 0%,#8A735A 70%,#9C8468 100%);}
-  .pentas-pagi svg{display:block;width:100%;height:auto;}
-  .tangan-kotak{display:flex;gap:8px;flex:0 0 auto;margin-bottom:12px;}
-  .tangan{
-    flex:1;background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,255,255,.22);
-    border-radius:11px;padding:8px 9px;color:var(--krim);min-height:58px;
-  }
-  .tangan.sibuk{border-style:solid;border-color:var(--amber);background:rgba(224,155,61,.15);}
-  .tangan.tiada{opacity:.3;}
-  .tangan .tn{font-size:11px;color:#C0AC94;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
-  .tangan .tb{font-size:13.5px;font-weight:700;margin-top:3px;line-height:1.2;}
-  .tangan .tp{height:4px;background:rgba(0,0,0,.28);border-radius:2px;margin-top:6px;overflow:hidden;}
-  .tangan .tp i{display:block;height:100%;background:var(--amber);transition:width .1s linear;}
 
-  .kerja-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;flex:1;overflow-y:auto;}
-  .kerja{
-    background:var(--kertas);border-radius:12px;padding:11px 10px;text-align:left;
-    border:2px solid transparent;transition:.12s;position:relative;overflow:hidden;min-height:76px;
+  .pentas-pagi{flex:0 0 auto;margin-bottom:7px;border:3px solid var(--kertas);
+    background:#8FA9B8;overflow:hidden;}
+  .pentas-pagi svg{display:block;width:100%;height:auto;}
+  .arahan{font-size:13px;color:#A8A08C;text-align:center;margin-bottom:8px;min-height:18px;
+    line-height:1.35;}
+  .arahan b{color:var(--kuning);}
+
+  .zon{cursor:pointer;}
+  .zon .kotak{fill:rgba(237,231,216,.08);stroke:rgba(237,231,216,.3);stroke-width:1.5;
+    stroke-dasharray:5 4;transition:.15s;}
+  .zon.boleh .kotak{fill:rgba(232,168,19,.2);stroke:var(--kuning);stroke-width:2.5;stroke-dasharray:none;}
+  .zon.siap .kotak{fill:rgba(31,107,74,.26);stroke:var(--hijau-muda);stroke-width:2;stroke-dasharray:none;}
+  .zon.kunci .kotak{fill:rgba(22,24,28,.3);stroke:rgba(237,231,216,.13);}
+  .zon .palang{fill:var(--dakwat);opacity:.82;}
+  .zon.kunci .palang{opacity:.6;}
+  .zon .tajukZon{font-size:10px;font-weight:800;fill:var(--kertas);text-anchor:middle;
+    pointer-events:none;font-family:var(--badan);}
+  .zon.kunci .tajukZon{fill:#8E8878;}
+  .zon .masaZon{font-size:9px;fill:var(--kuning);text-anchor:middle;pointer-events:none;
+    font-weight:700;}
+  .zon.kunci .masaZon{fill:#6E6A5E;}
+  .pilihOrang{stroke:var(--kuning);stroke-width:3;fill:none;}
+  .cincin-bg{fill:none;stroke:rgba(22,24,28,.5);stroke-width:3.4;}
+  .cincin{fill:none;stroke:var(--kuning);stroke-width:3.4;stroke-linecap:butt;
+    transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;}
+
+  .tangan-kotak{display:flex;gap:7px;flex:0 0 auto;margin-bottom:8px;}
+  .tangan{
+    flex:1;background:transparent;border:2px solid #4A463C;border-radius:2px;
+    padding:7px 9px;color:var(--kertas);min-height:48px;text-align:left;
+    font-family:inherit;transition:.12s;
   }
-  .kerja .ke{font-size:21px;line-height:1;}
-  .kerja .kn{font-weight:800;font-size:14px;margin-top:5px;display:block;line-height:1.2;}
-  .kerja .kd{font-size:11px;color:var(--teks-lembut);margin-top:2px;}
-  .kerja.siap{background:#DFF0E2;border-color:#8CC49A;}
-  .kerja.siap .kn{color:#2F6B3C;}
-  .kerja.kunci{background:rgba(255,255,255,.14);color:#A8957E;}
-  .kerja.kunci .kn,.kerja.kunci .kd{color:#A8957E;}
-  .kerja.buat{border-color:var(--amber);}
-  .kerja .tanda{position:absolute;top:7px;right:9px;font-size:15px;}
+  .tangan.sibuk{border-color:var(--kuning);background:rgba(232,168,19,.14);}
+  .tangan.tiada{opacity:.3;}
+  .tangan .tn{font-size:14px;font-weight:800;}
+  .tangan .tb{font-size:12px;color:#A8A08C;margin-top:2px;line-height:1.2;}
+  .tangan.sibuk .tb{color:#D9C8A4;}
+
+  .kerja-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;
+    flex:1;overflow-y:auto;}
+  .kerja{
+    background:var(--kertas);border:2px solid var(--kertas);padding:7px 6px;text-align:center;
+    transition:.1s;position:relative;min-height:62px;border-radius:2px;
+  }
+  .kerja svg{width:22px;height:22px;display:block;margin:0 auto;}
+  .kerja .kn{font-weight:700;font-size:11.5px;margin-top:4px;display:block;line-height:1.15;
+    color:var(--dakwat);}
+  .kerja .kd{font-size:9.5px;color:#6E6A5E;margin-top:1px;}
+  .kerja.siap{background:var(--hijau);border-color:var(--hijau);}
+  .kerja.siap .kn{color:#fff;} .kerja.siap .kd{color:#BEDFCD;}
+  .kerja.kunci{background:transparent;border-color:#4A463C;}
+  .kerja.kunci .kn,.kerja.kunci .kd{color:#6E6A5E;}
+  .kerja.buat{background:var(--kuning);border-color:var(--kuning);}
+  .kerja .tanda{position:absolute;top:3px;right:5px;font-size:12px;font-weight:800;}
 
   /* ---------- MODAL ---------- */
-  .tirai{position:fixed;inset:0;z-index:70;background:rgba(36,31,26,.72);
-    display:none;align-items:center;justify-content:center;padding:20px;}
+  .tirai{position:fixed;inset:0;z-index:70;background:rgba(22,24,28,.82);
+    display:none;align-items:center;justify-content:center;padding:18px;}
   .tirai.on{display:flex;}
-  .modal{background:var(--kertas);border-radius:17px;max-width:380px;width:100%;
-    padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.4);max-height:86vh;overflow-y:auto;}
-  .modal .mi{font-size:34px;display:block;margin-bottom:9px;}
-  .modal h3{margin:0 0 9px;font-size:20px;letter-spacing:-.3px;}
-  .modal p{margin:0 0 13px;font-size:14.5px;line-height:1.55;color:#4A443C;}
-  .modal .kesan{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px;}
-  .kesan em{font-style:normal;font-size:12px;font-weight:800;padding:4px 9px;border-radius:20px;
-    background:var(--krim-2);color:var(--kayu-gelap);}
-  .kesan em.naik{background:#DFF0E2;color:#2F6B3C;}
-  .kesan em.turun{background:#FBE2DC;color:#9C3A26;}
-  .modal .pil{display:flex;flex-direction:column;gap:8px;}
-  .modal .pil button{background:var(--teks);color:var(--krim);padding:13px;border-radius:11px;
-    font-weight:700;font-size:14.5px;text-align:left;line-height:1.35;}
-  .modal .pil button small{display:block;font-weight:500;font-size:12px;color:#B9AA98;margin-top:2px;}
-  .modal .pil button.utama{background:var(--amber);color:#2E2A25;text-align:center;font-weight:800;}
+  .modal{background:var(--kertas);border:3px solid var(--dakwat);border-radius:2px;
+    max-width:380px;width:100%;padding:19px;box-shadow:8px 8px 0 var(--merah);
+    max-height:86vh;overflow-y:auto;}
+  .modal .mi{display:block;margin-bottom:9px;}
+  .modal .mi svg{width:38px;height:38px;}
+  .modal h3{margin:0 0 8px;font-family:var(--padat);font-size:28px;text-transform:uppercase;
+    line-height:.98;letter-spacing:.2px;}
+  .modal p{margin:0 0 13px;font-size:14.5px;line-height:1.55;color:#3A362C;}
+  .modal .kesan{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .kesan em{font-style:normal;font-size:12.5px;font-weight:800;padding:3px 8px;
+    border:2px solid var(--dakwat);font-variant-numeric:tabular-nums;}
+  .kesan em.naik{background:var(--hijau);color:#fff;border-color:var(--hijau);}
+  .kesan em.turun{background:var(--merah);color:#fff;border-color:var(--merah);}
+  .modal .pil{display:flex;flex-direction:column;gap:7px;}
+  .modal .pil button{background:var(--kertas);border:2px solid var(--dakwat);color:var(--dakwat);
+    padding:11px 12px;border-radius:2px;font-weight:700;font-size:14.5px;text-align:left;
+    line-height:1.3;transition:.1s;}
+  .modal .pil button:active{transform:translate(2px,2px);}
+  .modal .pil button small{display:block;font-weight:400;font-size:12px;
+    color:var(--teks-lembut);margin-top:2px;}
+  .modal .pil button.utama{background:var(--dakwat);color:var(--kertas);text-align:center;
+    font-family:var(--padat);font-size:21px;text-transform:uppercase;letter-spacing:.4px;}
 
   /* ---------- HABIS ---------- */
-  #habis .badan{padding:22px 18px 30px;}
-  #habis h2{font-size:27px;margin:0 0 4px;letter-spacing:-.6px;}
-  #habis .hsub{color:var(--teks-lembut);font-size:14px;margin:0 0 20px;}
-  .surat{background:#fff;border:1.5px solid var(--garis);border-radius:14px;padding:17px;margin-bottom:13px;}
-  .surat h4{margin:0 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--amber);}
-  .surat p{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:#4A443C;}
+  #habis .badan{padding:20px 16px 28px;}
+  #habis h2{font-family:var(--padat);font-size:44px;margin:0 0 2px;text-transform:uppercase;
+    line-height:.9;}
+  #habis .hsub{color:var(--teks-lembut);font-size:14px;margin:0 0 18px;}
+  .surat{background:var(--krim);border:2px solid var(--dakwat);padding:15px;margin-bottom:11px;}
+  .surat h4{margin:0 0 6px;font-size:13px;color:var(--merah);font-weight:800;}
+  .surat p{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:#3A362C;}
   .surat p:last-child{margin-bottom:0;}
-  .angka{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px;}
-  .angka div{background:#fff;border:1.5px solid var(--garis);border-radius:11px;padding:11px;}
-  .angka .an{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--teks-lembut);font-weight:700;}
-  .angka .av{font-size:21px;font-weight:800;margin-top:2px;letter-spacing:-.5px;}
+  .angka{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
+  .angka div{background:var(--kertas);border:2px solid var(--dakwat);padding:10px;}
+  .angka .an{font-size:11.5px;color:var(--teks-lembut);font-weight:700;}
+  .angka .av{font-family:var(--padat);font-size:30px;font-weight:700;margin-top:1px;
+    line-height:1;font-variant-numeric:tabular-nums;}
+
+  @media (prefers-reduced-motion:reduce){
+    .kipas-bilah,.tv-cahaya,.wap,.lalu-lalang,.ekor-kucing,.titis,
+    .watak.jalan .kaki-a,.watak.jalan .kaki-b,.watak.jalan .tgn-a,
+    .watak.jalan .tgn-b,.watak.buat .tgn-b,
+    .aksi-bangun > g,.aksi-mandi > g,.aksi-tukar > g,
+    .aksi-makan .tgn-b,.aksi-kemas .tgn-b{animation:none;}
+    .watak,#anakPagi,#bas{transition:none;}
+  }
 
   /* ---------- KOMPUTER ---------- */
   @media (min-width:1000px){
-    body{display:grid;place-items:center;min-height:100vh;
-      background:
-        radial-gradient(1100px 600px at 50% 0%,#3A3129 0%,#241F1A 70%);}
+    body{display:grid;place-items:center;min-height:100vh;background:var(--dakwat);}
     .wrap{
       max-width:1000px;display:grid;grid-template-columns:270px 430px 270px;
-      align-content:stretch;
-      gap:0;min-height:auto;height:min(92vh,860px);border-radius:20px;overflow:hidden;
-      background:transparent;box-shadow:0 26px 70px rgba(0,0,0,.45);
+      align-content:stretch;gap:0;min-height:auto;height:min(92vh,860px);
+      border:4px solid var(--dakwat);overflow:hidden;
     }
-    /* #main sendiri jadi telus supaya tiga lajur jadi item grid .wrap */
     #main.on{display:contents;}
     .lajur{display:flex;flex-direction:column;background:var(--kertas);overflow:hidden;min-height:0;}
-    .lajur.tengah{box-shadow:0 0 0 1px var(--garis);z-index:2;}
-    .lajur.kiri{border-radius:20px 0 0 20px;border-right:1px solid var(--garis);}
-    .lajur.kanan{border-radius:0 20px 20px 0;border-left:1px solid var(--garis);}
-    .lajur-tajuk{padding:11px 15px 9px;font-size:11px;text-transform:uppercase;letter-spacing:.9px;
-      color:var(--teks-lembut);font-weight:800;border-bottom:1px solid var(--garis);background:var(--krim);
-      flex:0 0 auto;}
-    .lajur-isi{flex:1;overflow-y:auto;padding:13px 15px 18px;min-height:0;}
+    .lajur.tengah{border-left:3px solid var(--dakwat);border-right:3px solid var(--dakwat);z-index:2;}
+    .lajur-tajuk{padding:9px 14px;font-size:12px;color:var(--kertas);font-weight:800;
+      background:var(--dakwat);flex:0 0 auto;}
+    .lajur-isi{flex:1;overflow-y:auto;padding:12px 14px 18px;min-height:0;}
     .lajur-isi .log{margin-top:0;border-top:0;padding-top:0;}
-    #tajuk,#habis{grid-column:1 / -1;border-radius:20px;background:var(--kertas);}
-    #tajuk{background:linear-gradient(170deg,#2E2A25 0%,#4A3B2E 48%,#8B5E3C 100%);}
-    /* jangan paksa lebar pada SVG — kalau tidak lukisan rumah meletup */
+    #tajuk,#habis{grid-column:1 / -1;}
+    #habis{background:var(--kertas);}
     #tajuk > *:not(svg){max-width:430px;width:100%;margin-left:auto;margin-right:auto;}
     #habis .badan{max-width:470px;margin:0 auto;width:100%;}
-    .kelam-dlm{border-radius:20px;max-height:min(92vh,860px);}
   }
   @media (max-width:999px){
     .lajur{display:contents;}
@@ -315,17 +401,17 @@
 
 <!-- ================= TAJUK ================= -->
 <section class="skrin on" id="tajuk">
-  <svg class="tajuk-art" viewBox="0 0 150 110" aria-hidden="true">
-    <path d="M12 46 L75 12 L138 46 Z" fill="#C1663F"/>
-    <rect x="22" y="46" width="106" height="54" fill="#F7EADA"/>
-    <rect x="22" y="46" width="106" height="54" fill="none" stroke="#9C4F30" stroke-width="2.5"/>
-    <line x1="22" y1="73" x2="128" y2="73" stroke="#9C4F30" stroke-width="2.5"/>
-    <rect x="33" y="54" width="22" height="14" fill="#5B7C99"/>
-    <rect x="95" y="54" width="22" height="14" fill="#5B7C99"/>
-    <rect x="33" y="80" width="22" height="14" fill="#E09B3D"/>
-    <rect x="68" y="80" width="18" height="20" fill="#8B5E3C"/>
-    <rect x="99" y="80" width="18" height="14" fill="#4A7C59"/>
-    <circle cx="75" cy="36" r="4" fill="#F7EADA"/>
+  <svg class="tajuk-art" viewBox="0 0 150 112" aria-hidden="true"
+       stroke="#16181C" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M10 48 L75 11 L140 48 Z" fill="#D1352B"/>
+    <rect x="22" y="48" width="106" height="54" fill="#EDE7D8"/>
+    <line x1="22" y1="75" x2="128" y2="75"/>
+    <rect x="34" y="55" width="21" height="14" fill="#E8A813"/>
+    <rect x="95" y="55" width="21" height="14" fill="#E8A813"/>
+    <rect x="34" y="82" width="21" height="14" fill="#1F6B4A"/>
+    <rect x="68" y="82" width="18" height="20" fill="#16181C"/>
+    <rect x="99" y="82" width="18" height="14" fill="#2E5C8A"/>
+    <circle cx="75" cy="36" r="4.5" fill="#E8A813"/>
   </svg>
   <h1>Sempat Tak?</h1>
   <p class="sub">Dua orang. Satu rumah. Masa tak pernah cukup.</p>
@@ -411,7 +497,8 @@
       </div>
       <div class="jam-bar"><i id="kBar" style="width:100%"></i></div>
     </div>
-    <div class="pentas-pagi"><svg id="svgPagi" viewBox="0 0 400 112" aria-hidden="true"></svg></div>
+    <div class="pentas-pagi"><svg id="svgPagi" viewBox="0 0 400 300"></svg></div>
+    <div class="arahan" id="kArahan">Tekan siapa, lepas tu tekan tempat kerjanya.</div>
     <div class="tangan-kotak" id="tanganKotak"></div>
     <div class="kerja-grid" id="kerjaGrid"></div>
   </div>
@@ -427,6 +514,73 @@
 /* ====================================================================
    SEMPAT TAK?  —  satu fail, menegak dahulu
    ==================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* IKON — glif dakwat, bukan emoji. Satu gaya: garis 2px, hujung rata. */
+/* ------------------------------------------------------------------ */
+const IKON = {
+  jam:`<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5v3.5l2.5 1.6"/>
+       <path d="M6.6 4.4 4 6.8M17.4 4.4 20 6.8M8.5 20.2 7 22.4M15.5 20.2 17 22.4"/>`,
+  pancuran:`<path d="M12 3v4"/><path d="M6.5 10.5a5.5 5.5 0 0 1 11 0z"/>
+       <path d="M8 14.5v2.5M12 14.5v4M16 14.5v2.5"/>`,
+  kolar:`<path d="M9 3.5 6 5 4 7.5l2.2 2.2L7.5 8.4V20.5h9V8.4l1.3 1.3L20 7.5 18 5l-3-1.5"/>
+       <path d="M9 3.5 12 7l3-3.5"/>`,
+  mangkuk:`<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 7.5c0-1.5 1-1.5 1-3M12 7c0-1.8 1-1.8 1-3.4"/>`,
+  beg:`<rect x="5" y="7.5" width="14" height="13" rx="2.5"/>
+       <path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><path d="M5 13h14"/><rect x="10.5" y="14.5" width="3" height="3"/>`,
+  botol:`<rect x="7" y="8" width="10" height="13" rx="1.5"/><path d="M14 8V5h3"/>
+       <path d="M7 12h10"/>`,
+  pinggan:`<ellipse cx="12" cy="16.5" rx="8.5" ry="2.6"/><ellipse cx="12" cy="12.6" rx="7.5" ry="2.4"/>
+       <ellipse cx="12" cy="8.8" rx="6.5" ry="2.2"/>`,
+  baju:`<path d="M8.5 4 4 6.5l1.8 3.4L8 8.8V20h8V8.8l2.2 1.1L20 6.5 15.5 4z"/>
+       <path d="M8.5 4a3.5 3.5 0 0 0 7 0"/>`,
+  penyapu:`<path d="M19 3 11 11"/><path d="M12.5 9.5 5 17l2 2 7.5-7.5z"/>
+       <path d="M4 18.5 2.5 21.5M7.5 21 6.5 23"/>`,
+  periuk:`<rect x="4.5" y="9" width="15" height="10" rx="2"/><path d="M3 9h18"/>
+       <path d="M9 6.5h6"/><path d="M12 4.5v2"/>`,
+  troli:`<path d="M2.5 4h2.6l2.6 10.5h10"/><path d="M6.5 7h14l-1.6 6H8"/>
+       <circle cx="9.5" cy="19" r="1.7"/><circle cx="17.5" cy="19" r="1.7"/>`,
+  patung:`<circle cx="12" cy="8" r="4"/><circle cx="6.8" cy="5" r="2.4"/><circle cx="17.2" cy="5" r="2.4"/>
+       <path d="M7.5 14.5a4.5 4.5 0 0 1 9 0v3a4.5 4.5 0 0 1-9 0z"/>`,
+  cawan:`<path d="M4.5 9.5h12v6a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/>
+       <path d="M16.5 11h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 6c0-1.3 1-1.3 1-2.5M12 6c0-1.3 1-1.3 1-2.5"/>`,
+  begKerja:`<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5.5h6v2"/>
+       <path d="M3 13h18"/>`,
+  bangunan:`<rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 7h2M13.5 7h2M8.5 11h2M13.5 11h2"/>
+       <rect x="10" y="15" width="4" height="5.5"/>`,
+  sofa:`<path d="M4 11V8.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V11"/>
+       <rect x="2.5" y="11" width="19" height="6.5" rx="2"/><path d="M6 17.5v2M18 17.5v2"/>`,
+  demam:`<path d="M10 14.5V5.5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.8" fill="currentColor"/>`,
+  hujan:`<path d="M6.5 13a4 4 0 0 1 .6-7.9A5 5 0 0 1 17 6.2 3.4 3.4 0 0 1 17.5 13z"/>
+       <path d="M8 16.5 7 19.5M12 16.5 11 21M16 16.5 15 19.5"/>`,
+  kilat:`<path d="M13.5 2.5 5.5 13.5h5l-1 8 8-11h-5z"/>`,
+  pintu:`<rect x="5.5" y="3" width="13" height="18"/><circle cx="15" cy="12.5" r="1.3" fill="currentColor"/>
+       <path d="M3.5 21h17"/>`,
+  surat:`<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 7.5l9 6 9-6"/>`,
+  spanar:`<path d="M20 5.5 16.5 9 15 7.5 18.5 4a5 5 0 0 0-6.6 6.2L4 18.1a2 2 0 0 0 2.8 2.8l7.9-7.4A5 5 0 0 0 20 5.5z"/>`,
+  titisan:`<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>`,
+  raikan:`<path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2 7.4 7.4M16.6 16.6l2.2 2.2M18.8 5.2 16.6 7.4M7.4 16.6l-2.2 2.2"/>
+       <circle cx="12" cy="12" r="3.6"/>`,
+  cerah:`<circle cx="10" cy="10" r="4"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4"/>
+       <path d="M13 20.5a3.2 3.2 0 0 1 .5-6.4 4 4 0 0 1 7.6.9 2.7 2.7 0 0 1-.4 5.5z"/>`,
+  muzik:`<path d="M9 18.5V5l10-2v13.5"/><ellipse cx="6.5" cy="18.5" rx="2.6" ry="2.2"/>
+       <ellipse cx="16.5" cy="16.5" rx="2.6" ry="2.2"/>`,
+  bajuBaru:`<path d="M12 3.5a1.8 1.8 0 1 0 1.8 1.8c0 1.4-1.8 1.4-1.8 2.7"/>
+       <path d="M12 8 3.5 15.5a1 1 0 0 0 .7 1.8h15.6a1 1 0 0 0 .7-1.8z"/>`,
+  duit:`<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="3"/>
+       <path d="M5.5 9v6M18.5 9v6"/>`,
+  bas:`<rect x="3.5" y="4" width="17" height="12.5" rx="2"/><path d="M3.5 9.5h17"/>
+       <path d="M7 12.5h3M14 12.5h3"/><circle cx="7.5" cy="19" r="2"/><circle cx="16.5" cy="19" r="2"/>`,
+  penat:`<circle cx="12" cy="12" r="9"/><path d="M8 10h2.5M13.5 10H16"/><path d="M8.5 16h7"/>`
+};
+
+function ikon(nama, saiz){
+  const d = IKON[nama];
+  if(!d) return "";
+  return `<svg viewBox="0 0 24 24" width="${saiz||24}" height="${saiz||24}" fill="none"
+    stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true">${d}</svg>`;
+}
 
 const T = {
   HARI_AKHIR: 20,
@@ -783,7 +937,8 @@ function lukisMeter(){
   el("meterJalur").innerHTML = baris.map(b=>`
     <div class="meter">
       <div class="nm">${b.nm}</div>
-      <div class="bar"><i style="width:${had(b.v)}%;background:${warnaMeter(b.v)}"></i></div>
+      <div class="petak">${Array.from({length:5},(_,i)=>
+        `<i style="background:${had(b.v) > i*20 ? warnaMeter(b.v) : 'transparent'}"></i>`).join("")}</div>
     </div>`).join("");
 
   // panel kanan (komputer)
@@ -813,42 +968,42 @@ function lukisMeter(){
 /* TUGAS PETANG                                                        */
 /* ------------------------------------------------------------------ */
 const TUGAS = [
-  { id:"pinggan", ikon:"🍽️", nama:"Basuh pinggan", tenaga:11,
+  { id:"pinggan", ikon:"pinggan", nama:"Basuh pinggan", tenaga:11,
     kesan:"Sinki jadi kosong balik",
     boleh:()=> S.sepah.pinggan > 0,
     buat:(o)=>{ S.sepah.pinggan = 0; o.kerjaRumah++; catat(o.nama+" basuh semua pinggan.","baik"); } },
 
-  { id:"baju", ikon:"👕", nama:"Basuh & sidai baju", tenaga:13,
+  { id:"baju", ikon:"baju", nama:"Basuh & sidai baju", tenaga:13,
     kesan:"Baju bersih, ada baju sekolah esok",
     boleh:()=> S.sepah.baju > 0,
     buat:(o)=>{ S.sepah.baju = 0; o.kerjaRumah++; catat(o.nama+" basuh dan sidai baju.","baik"); } },
 
-  { id:"ruang", ikon:"🧹", nama:"Kemas ruang tamu", tenaga:10,
+  { id:"ruang", ikon:"penyapu", nama:"Kemas ruang tamu", tenaga:10,
     kesan:"Lantai nampak lega",
     boleh:()=> S.sepah.ruang > 0,
     buat:(o)=>{ S.sepah.ruang = 0; o.kerjaRumah++; catat(o.nama+" kemas ruang tamu.","baik"); } },
 
-  { id:"masak", ikon:"🍚", nama:"Masak makan malam", tenaga:12,
+  { id:"masak", ikon:"periuk", nama:"Masak makan malam", tenaga:12,
     kesan:"Jimat "+rm(T.BELI_LUAR)+" berbanding beli luar",
     tagWang:true,
     boleh:()=> !S.makanMalam && S.dapur > 0,
     buat:(o)=>{ S.makanMalam = true; S.dapur--; S.sepah.pinggan = Math.min(5, S.sepah.pinggan+1); o.kerjaRumah++;
       catat(o.nama+" masak makan malam.","baik"); } },
 
-  { id:"pasar", ikon:"🛒", nama:"Beli barang dapur", tenaga:9,
+  { id:"pasar", ikon:"troli", nama:"Beli barang dapur", tenaga:9,
     kesan:"Tolak "+rm(T.BARANG_DAPUR)+", cukup "+T.HARI_DAPUR+" hari",
     boleh:()=> S.duit >= T.BARANG_DAPUR && S.dapur <= 2,
     buat:(o)=>{ S.duit -= T.BARANG_DAPUR; S.dapur = T.HARI_DAPUR;
       catat(o.nama+" pergi beli barang dapur."); } },
 
-  { id:"anak", ikon:"🧸", nama:"Main dengan ANAK", tenaga:7,
+  { id:"anak", ikon:"patung", nama:"Main dengan ANAK", tenaga:7,
     kesan:"Tak siapkan apa-apa kerja. Tapi dia ingat.",
     boleh:()=> true,
     buat:(o)=>{ S.anak.meter = had(S.anak.meter + 12); S.statistik.mainAnak++;
       S.anak.ingatan.push("hari "+S.hari);
       catat(o.nama+" main dengan "+S.anak.nama+" sampai dia gelak.","baik"); } },
 
-  { id:"sembang", ikon:"☕", nama:"Sembang dengan pasangan", tenaga:5,
+  { id:"sembang", ikon:"cawan", nama:"Sembang dengan pasangan", tenaga:5,
     kesan:"Dua-dua rasa macam manusia balik",
     boleh:()=> true,
     buat:(o)=>{ S.pasangan = had(S.pasangan + 11); S.statistik.sembang++;
@@ -856,7 +1011,7 @@ const TUGAS = [
       S.orang.forEach(x=> x.tenaga = had(x.tenaga + 3));
       catat(o.nama+" dan "+lain.nama+" sembang kejap kat luar.","baik"); } },
 
-  { id:"sampingan", ikon:"💼", nama:"Kerja sampingan", tenaga:22,
+  { id:"sampingan", ikon:"begKerja", nama:"Kerja sampingan", tenaga:22,
     kesan:"Tukar masa jadi duit — dan awak memang tak ada masa",
     tagWang:true,
     boleh:()=> true,
@@ -864,7 +1019,7 @@ const TUGAS = [
       S.duit += d; S.statistik.sampingan++;
       catat(o.nama+" siapkan tempahan sampingan. Dapat "+rm(d)+".","baik"); } },
 
-  { id:"ot", ikon:"🏢", nama:"Balik lambat (OT)", tenaga:24,
+  { id:"ot", ikon:"bangunan", nama:"Balik lambat (OT)", tenaga:24,
     kesan:"Duit masuk. Anak dah tidur bila awak sampai.",
     amaran:true,
     boleh:(o)=> o.kerja,
@@ -873,7 +1028,7 @@ const TUGAS = [
       S.pasangan = had(S.pasangan - 6);
       catat(o.nama+" balik pukul 10 malam. Rumah dah senyap.","buruk"); } },
 
-  { id:"rehat", ikon:"🛋️", nama:"Rehat betul-betul", tenaga:-20,
+  { id:"rehat", ikon:"sofa", nama:"Rehat betul-betul", tenaga:-20,
     kesan:"Esok awak boleh buat lebih",
     boleh:()=> true,
     buat:(o)=>{ catat(o.nama+" baring, tak buat apa-apa. Perlu juga.","baik"); } }
@@ -883,7 +1038,7 @@ const TUGAS = [
 /* KEJADIAN                                                            */
 /* ------------------------------------------------------------------ */
 const KEJADIAN = [
-  { id:"demam", ikon:"🤒", tajuk:"ANAK demam pukul 2 pagi",
+  { id:"demam", ikon:"demam", tajuk:"ANAK demam pukul 2 pagi",
     teks:"Badan dia panas. Esok dua-dua ada benda kat tempat kerja. Siapa ambil cuti?",
     pilihan: (S) => S.orang.map((o,i)=>({
       label:o.nama+" ambil cuti",
@@ -901,18 +1056,18 @@ const KEJADIAN = [
         catat(S.anak.nama+" dihantar ke rumah nenek.","buruk"); }
     }]) },
 
-  { id:"hujan", ikon:"🌧️", tajuk:"Hujan lebat tengah hari",
+  { id:"hujan", ikon:"hujan", tajuk:"Hujan lebat tengah hari",
     teks:"Baju tersidai kat luar. Takde siapa kat rumah.",
     auto:(S)=>{ if(S.sepah.baju === 0){ S.sepah.baju = 3;
         catat("Baju tersidai kena hujan. Kena basuh semula.","buruk"); return "Baju kena basuh semula."; }
       catat("Hujan lebat. Nasib baik takde baju tersidai."); return "Nasib baik takde baju tersidai."; } },
 
-  { id:"bil", ikon:"⚡", tajuk:"Bil elektrik naik",
+  { id:"bil", ikon:"kilat", tajuk:"Bil elektrik naik",
     teks:"Bulan ni lebih tinggi dari biasa. Mungkin sebab aircond.",
     auto:(S)=>{ const d = 60 + Math.floor(Math.random()*70); S.duit -= d;
       catat("Bil elektrik naik "+rm(d)+".","buruk"); return "Tolak "+rm(d)+"."; } },
 
-  { id:"mertua", ikon:"🚪", tajuk:"Mak datang melawat, tak beritahu",
+  { id:"mertua", ikon:"pintu", tajuk:"Mak datang melawat, tak beritahu",
     teks:"Dia dah sampai depan pagar.",
     auto:(S)=>{
       const sepah = S.sepah.pinggan + S.sepah.baju + S.sepah.ruang;
@@ -923,12 +1078,12 @@ const KEJADIAN = [
       catat("Mak sempat puji rumah kemas. Jarang dengar.","baik");
       return "Rumah kemas. Dia puji — jarang jadi."; } },
 
-  { id:"kahwin", ikon:"💌", tajuk:"Kawan nak kahwin",
+  { id:"kahwin", ikon:"surat", tajuk:"Kawan nak kahwin",
     teks:"Kutipan jabatan. Semua orang dah bagi.",
     auto:(S)=>{ S.duit -= 50; catat("Kena bagi duit kutipan kahwin kawan. "+rm(50)+" hilang.","buruk");
       return "Tolak "+rm(50)+"."; } },
 
-  { id:"kereta", ikon:"🔧", tajuk:"Kereta buat bunyi pelik",
+  { id:"kereta", ikon:"spanar", tajuk:"Kereta buat bunyi pelik",
     teks:"Bunyi tu dah tiga hari. Hari ni dia makin kuat.",
     pilihan: (S)=>[
       { label:"Hantar workshop sekarang", kecil:"Mahal, tapi habis cerita",
@@ -939,7 +1094,7 @@ const KEJADIAN = [
           else catat("Kereta bertahan. Nasib baik."); } }
     ] },
 
-  { id:"paip", ikon:"💧", tajuk:"Paip sinki bocor",
+  { id:"paip", ikon:"titisan", tajuk:"Paip sinki bocor",
     teks:"Air menitik bawah kabinet. Lantai dapur dah lembap.",
     pilihan: (S)=>[
       { label:"Baiki sendiri malam ni", kecil:"Percuma, tapi makan tenaga",
@@ -950,27 +1105,27 @@ const KEJADIAN = [
         kesan:()=>{ S.duit -= 120; catat("Tukang paip datang. "+rm(120)+".","buruk"); } }
     ] },
 
-  { id:"sekolah", ikon:"🎒", tajuk:"Sekolah minta duit aktiviti",
+  { id:"sekolah", ikon:"beg", tajuk:"Sekolah minta duit aktiviti",
     teks:"Surat dalam beg "+"ANAK"+". Tarikh akhir esok.",
     auto:(S)=>{ S.duit -= 45; catat("Bayar yuran aktiviti sekolah "+rm(45)+"."); return "Tolak "+rm(45)+"."; } },
 
-  { id:"bonus", ikon:"🎉", tajuk:"Bos belanja makan",
+  { id:"bonus", ikon:"raikan", tajuk:"Bos belanja makan",
     teks:"Projek siap awal. Satu pejabat makan free.",
     auto:(S)=>{ S.orang.filter(o=>o.kerja).forEach(o=> o.tenaga = had(o.tenaga + 10));
       catat("Bos belanja makan. Hari ni ringan sikit.","baik"); return "Tenaga naik."; } },
 
-  { id:"lancar", ikon:"🌤️", tajuk:"Hari yang berjalan lancar",
+  { id:"lancar", ikon:"cerah", tajuk:"Hari yang berjalan lancar",
     teks:"Takde apa-apa rosak. Semua orang tidur awal. Jarang betul.",
     auto:(S)=>{ S.orang.forEach(o=> o.tenaga = had(o.tenaga + 12));
       S.pasangan = had(S.pasangan + 4);
       catat("Hari ni semuanya berjalan lancar. Tidur awal.","baik"); return "Semua meter naik sikit."; } },
 
-  { id:"jiran", ikon:"🎶", tajuk:"Jiran buat kenduri",
+  { id:"jiran", ikon:"muzik", tajuk:"Jiran buat kenduri",
     teks:"Khemah dah naik sejak pagi. Bunyi sampai pukul 12 malam.",
     auto:(S)=>{ S.orang.forEach(o=> o.tenaga = had(o.tenaga - 9));
       catat("Jiran buat kenduri. Tidur tak lena.","buruk"); return "Tidur tak lena malam ni."; } },
 
-  { id:"raya", ikon:"👗", tajuk:"ANAK dah tak muat baju sekolah",
+  { id:"raya", ikon:"bajuBaru", tajuk:"ANAK dah tak muat baju sekolah",
     teks:"Seluar dia dah singkat. Budak ni membesar laju.",
     auto:(S)=>{ S.duit -= 85; catat("Beli baju sekolah baru "+rm(85)+"."); return "Tolak "+rm(85)+"."; } }
 ];
@@ -979,32 +1134,47 @@ const KEJADIAN = [
 /* MINIGAME : KELAM-KABUT PAGI                                         */
 /* ------------------------------------------------------------------ */
 const MG = {
-  jalan:false, masa:0, hadMasa:0, tangan:[], kerja:[], masaAkhir:0, raf:null
+  jalan:false, masa:0, hadMasa:0, kerja:[], masaAkhir:0, raf:null,
+  pakai:{}, ibubapa:[], pilih:0, anak:null, zonKelas:{}
+};
+
+/* Pentas pagi guna kanvas sama macam rumah utama: dua tingkat, tangga di
+   tengah. Pemain tekan siapa, lepas tu tekan tempat — orang itu betul-betul
+   berjalan ke sana. Jarak memakan masa, jadi siapa yang paling dekat penting. */
+const Y_ATAS = 150, Y_BAWAH = 268, TANGGA_X = 222;
+const PENTAS = {
+  katil:    {x:76,  y:Y_ATAS,  nama:"Katil",      zx:38,  zy:96,  zw:76, zh:56},
+  almari:   {x:158, y:Y_ATAS,  nama:"Almari",     zx:120, zy:96,  zw:76, zh:56},
+  bilikAir: {x:292, y:Y_ATAS,  nama:"Bilik air",  zx:252, zy:96,  zw:80, zh:56},
+  dapur:    {x:72,  y:Y_BAWAH, nama:"Dapur",      zx:36,  zy:214, zw:76, zh:56},
+  meja:     {x:152, y:Y_BAWAH, nama:"Meja makan", zx:114, zy:214, zw:78, zh:56},
+  rak:      {x:288, y:Y_BAWAH, nama:"Rak buku",   zx:250, zy:214, zw:78, zh:56},
+  pintu:    {x:350, y:Y_BAWAH, nama:"Pintu",      zx:0,   zy:0,   zw:0,  zh:0}
 };
 
 function kerjaPagi(){
   const n = S.anak.nama;
   return [
-    { id:"kejut", ikon:"⏰", nama:"Kejut "+n,   tempoh:2.6, perlu:[] },
-    { id:"mandi", ikon:"🚿", nama:"Mandikan",   tempoh:5.4, perlu:["kejut"] },
-    { id:"baju",  ikon:"👔", nama:"Baju sekolah",tempoh:3.8, perlu:["mandi"] },
-    { id:"makan", ikon:"🥣", nama:"Sarapan",     tempoh:4.6, perlu:["kejut"] },
-    { id:"beg",   ikon:"🎒", nama:"Kemas beg",   tempoh:3.0, perlu:[] },
-    { id:"botol", ikon:"🧃", nama:"Botol air",   tempoh:2.0, perlu:[] }
+    { id:"kejut", ikon:"jam", nama:"Kejut "+n,    tempoh:2.6, perlu:[],        stesen:"katil"    },
+    { id:"mandi", ikon:"pancuran", nama:"Mandikan",    tempoh:5.4, perlu:["kejut"], stesen:"bilikAir" },
+    { id:"baju",  ikon:"kolar", nama:"Baju sekolah",tempoh:3.8, perlu:["mandi"], stesen:"almari"   },
+    { id:"makan", ikon:"mangkuk", nama:"Sarapan",     tempoh:4.6, perlu:["kejut"], stesen:"meja"     },
+    { id:"beg",   ikon:"beg", nama:"Kemas beg",   tempoh:3.0, perlu:[],        stesen:"rak"      },
+    { id:"botol", ikon:"botol", nama:"Botol air",   tempoh:2.0, perlu:[],        stesen:"dapur"    }
   ];
 }
 
 function mulaKelam(){
   MG.kerja = kerjaPagi().map(k => ({...k, siap:false, buat:false, maju:0}));
+  MG.pakai = {mandi:false, baju:false, beg:false, botol:false};
+  MG.zonKelas = {};
 
-  // baju sekolah tak dibasuh = tugas tu lagi lambat
   if(S.sepah.baju >= 3){
     const b = MG.kerja.find(k=>k.id==="baju");
     b.tempoh += 3.2; b.nama = "Cari baju sekolah";
   }
 
-  // Anak yang dah lama tak dilayan, susah nak bangun. Pengabaian ada harga
-  // sebenar pada pagi esok, bukan sekadar nombor turun.
+  // Anak yang dah lama tak dilayan, susah nak bangun.
   if(S.anak.meter < 25){
     ["kejut","mandi","baju"].forEach(id=>{
       const k = MG.kerja.find(x=>x.id===id); if(k) k.tempoh *= 1.4;
@@ -1012,21 +1182,25 @@ function mulaKelam(){
     MG.kerja.find(k=>k.id==="kejut").nama = "Pujuk " + S.anak.nama + " bangun";
   }
 
-  // berapa tangan
-  const bangun = S.orang.filter(o => o.tenaga > 12);
-  MG.tangan = bangun.map(o => ({nama:o.nama, sibuk:null, habis:0, ref:o}));
-  if(MG.tangan.length === 0) MG.tangan = [{nama:S.orang[0].nama, sibuk:null, habis:0, ref:S.orang[0]}];
-
-  // masa — dua-dua kerja lagi sempit, dan makin sukar bila bulan berjalan
-  let asas = S.duaKerja ? 19 : 23;
-  asas -= Math.min(3, Math.floor((S.hari-1)/7));
-  // tenaga rendah = semua jadi perlahan. Pasangan yang dah renggang pun sama:
-  // dua orang yang tak bercakap tak boleh selaras waktu pagi.
   const puratatenaga = (S.orang[0].tenaga + S.orang[1].tenaga)/2;
   const perlahan = (puratatenaga < 40 ? 1.25 : 1) * (S.pasangan < 25 ? 1.2 : 1);
   MG.kerja.forEach(k => k.tempoh *= perlahan);
 
+  // dua orang dewasa di pentas; yang terlalu letih mula di katil sendiri
+  const warna = ["#C4553F","#5B7C99"];
+  MG.ibubapa = S.orang.map((o,i)=>({
+    nama:o.nama, warna:warna[i], ref:o,
+    x: i===0 ? 150 : 250, y: Y_BAWAH,
+    keadaan:"lega", tugas:null, laluan:[], lemah: o.tenaga <= 12
+  }));
+  MG.pilih = 0;
+  MG.anak = { x:PENTAS.katil.x, y:Y_ATAS, tuju:null, laluan:[] };
+
+  // masa: kena cukup untuk berjalan juga, bukan kerja sahaja
+  let asas = S.duaKerja ? 25 : 30;
+  asas -= Math.min(3, Math.floor((S.hari-1)/7));
   MG.hadMasa = asas; MG.masa = asas; MG.jalan = true;
+
   el("kTajuk").textContent = "Bas sekolah datang";
   el("kelam").classList.add("on");
   binaPentasPagi();
@@ -1035,112 +1209,180 @@ function mulaKelam(){
   MG.raf = requestAnimationFrame(gelungKelam);
 }
 
-/* Pentas pagi: anak bergerak dari katil ke bilik air ke meja ke pintu.
-   Dibina sekali sahaja — hanya kedudukan anak dikemas setiap bingkai,
-   supaya peralihan CSS tak terputus. */
-const STESEN_PAGI = { katil:52, bilikAir:132, almari:202, meja:276, pintu:352 };
-const PAGI_KE = { kejut:"katil", mandi:"bilikAir", baju:"almari",
-                  makan:"meja", beg:"meja", botol:"meja" };
+/* ---------- rupa anak, berubah ikut apa yang dah siap ---------- */
+function rupaAnak(){
+  const p = MG.pakai || {};
+  const baju = p.baju ? "#F4F0E6" : "#E09B3D";
+  const seluar = p.baju ? "#3F5A7A" : "#C98A33";
+  return `<g transform="scale(0.9)">
+    <ellipse cx="0" cy="1.5" rx="7" ry="2.2" fill="rgba(0,0,0,.2)"/>
+    <rect class="kaki kaki-a" x="-4.2" y="-6" width="3.6" height="7" rx="1.6" fill="${seluar}"/>
+    <rect class="kaki kaki-b" x="0.6" y="-6" width="3.6" height="7" rx="1.6" fill="${seluar}"/>
+    ${p.beg ? `<rect x="-10" y="-19" width="7" height="12" rx="2.5" fill="#C4553F"/>
+               <rect x="-10" y="-14" width="7" height="2" fill="#9C3F2C"/>` : ``}
+    <rect class="tgn tgn-a" x="-7.8" y="-20" width="3.2" height="10" rx="1.6" fill="${baju}"/>
+    <rect x="-5" y="-21" width="10" height="16" rx="4" fill="${baju}"/>
+    ${p.baju ? `<line x1="0" y1="-21" x2="0" y2="-6" stroke="#D8D2C4" stroke-width=".8"/>` : ``}
+    <rect class="tgn tgn-b" x="4.6" y="-20" width="3.2" height="10" rx="1.6" fill="${baju}"/>
+    ${p.botol ? `<rect x="6.4" y="-14" width="4.4" height="8" rx="1.6" fill="#7BA67F"/>
+                 <rect x="7.6" y="-16" width="2" height="2.4" fill="#4A7C59"/>` : ``}
+    <circle cx="0" cy="-25" r="5.2" fill="#E8C9A8"/>
+    <path d="M-5.2 -25.6 a5.2 5.2 0 0 1 10.4 0 z" fill="#3B2B20"/>
+    ${p.mandi ? `` : `<path d="M3 -29.6 q4 -3.4 2.4 1.6" stroke="#3B2B20" stroke-width="1.6"
+                        fill="none" stroke-linecap="round"/>`}
+  </g>`;
+}
 
 function binaPentasPagi(){
   const p = [];
-  p.push(`<rect x="0" y="86" width="400" height="26" fill="#6B573F"/>`);
-  // katil
-  p.push(`<rect x="22" y="62" width="62" height="20" rx="3" fill="#9C6B4A"/>`);
-  p.push(`<rect x="22" y="54" width="62" height="11" rx="4" fill="#CFE0E6"/>`);
-  p.push(`<rect x="27" y="49" width="22" height="9" rx="4" fill="#F7EADA"/>`);
-  // bilik air
-  p.push(`<rect x="108" y="30" width="50" height="52" rx="4" fill="rgba(255,255,255,.12)"/>`);
-  p.push(`<path d="M133 34 v10" stroke="#A9B3B8" stroke-width="2.5"/>`);
-  p.push(`<ellipse cx="133" cy="46" rx="9" ry="3" fill="#A9B3B8"/>`);
-  [0,1,2,3].forEach(i=> p.push(`<line x1="${124+i*6}" y1="52" x2="${122+i*6}" y2="70" stroke="#BBD6E0" stroke-width="1.6" opacity=".7"/>`));
-  // almari
-  p.push(`<rect x="182" y="40" width="40" height="42" fill="#6B4529"/>`);
-  p.push(`<line x1="202" y1="40" x2="202" y2="82" stroke="#4E3220" stroke-width="1.5"/>`);
-  p.push(`<circle cx="198" cy="62" r="2" fill="#E09B3D"/><circle cx="206" cy="62" r="2" fill="#E09B3D"/>`);
-  // meja makan
-  p.push(`<rect x="246" y="66" width="62" height="5" rx="2" fill="#8B5E3C"/>`);
-  p.push(`<rect x="252" y="71" width="4" height="12" fill="#6B4529"/>`);
-  p.push(`<rect x="298" y="71" width="4" height="12" fill="#6B4529"/>`);
-  p.push(`<ellipse cx="266" cy="64" rx="9" ry="3" fill="#F2EDE2"/>`);
-  p.push(`<rect x="286" y="57" width="9" height="9" rx="2" fill="#7BA67F"/>`);
-  // pintu + bas menunggu di luar
-  p.push(`<rect x="332" y="34" width="38" height="48" rx="3" fill="#8B5E3C"/>`);
-  p.push(`<rect x="337" y="39" width="28" height="30" rx="2" fill="#B9D0DA" opacity=".55"/>`);
-  p.push(`<circle cx="364" cy="62" r="2.4" fill="#E09B3D"/>`);
-  p.push(`<rect x="378" y="44" width="22" height="30" rx="4" fill="#E0B23D"/>`);
-  p.push(`<rect x="381" y="49" width="16" height="11" rx="2" fill="#4A5560"/>`);
-  p.push(`<circle cx="385" cy="78" r="5" fill="#3B3833"/><circle cx="397" cy="78" r="5" fill="#3B3833"/>`);
-  // anak
-  p.push(`<g class="watak" id="anakPagi" transform="translate(${STESEN_PAGI.katil},86)">${bentukWatak("#E09B3D", true)}</g>`);
-  el("svgPagi").innerHTML = p.join("");
-  lukisKelam.anakX = STESEN_PAGI.katil;
-}
+  // dinding & tingkat
+  p.push(`<rect x="30" y="34" width="312" height="252" fill="var(--krim)"/>`);
+  p.push(`<rect x="30" y="34" width="312" height="252" fill="none" stroke="var(--kayu-gelap)" stroke-width="3"/>`);
+  p.push(`<line x1="30" y1="156" x2="342" y2="156" stroke="var(--kayu-gelap)" stroke-width="3"/>`);
 
-function gerakAnakPagi(){
-  const g = el("anakPagi"); if(!g) return;
-  const sedang = MG.kerja.find(k=>k.buat);
-  let stesen;
-  if(sedang) stesen = PAGI_KE[sedang.id];
-  else if(MG.kerja.every(k=>k.siap)) stesen = "pintu";
-  else {
-    const siapAkhir = [...MG.kerja].reverse().find(k=>k.siap);
-    stesen = siapAkhir ? PAGI_KE[siapAkhir.id] : "katil";
+  // tangga
+  p.push(`<path d="M206 160 L206 266 L250 266 Z" fill="#6E5B46"/>`);
+  for(let i=0;i<7;i++){
+    p.push(`<rect x="${206}" y="${162+i*15}" width="${8+i*6}" height="4" fill="#C9B89C"/>`);
   }
-  const x = STESEN_PAGI[stesen] ?? STESEN_PAGI.katil;
-  if(x === lukisKelam.anakX) return;
-  const hadap = x < lukisKelam.anakX ? -1 : 1;
-  lukisKelam.anakX = x;
-  g.setAttribute("transform", `translate(${x},86) scale(${hadap},1)`);
-  g.setAttribute("class", "watak jalan");
-  clearTimeout(gerakAnakPagi.pemasa);
-  gerakAnakPagi.pemasa = setTimeout(()=>{ g.setAttribute("class","watak buat"); }, 1050);
-}
+  p.push(`<path d="M206 160 L250 266" stroke="#16181C" stroke-width="2.5" fill="none"/>`);
 
-function lukisKelam(){
-  gerakAnakPagi();
-  // tangan
-  el("tanganKotak").innerHTML = MG.tangan.map((t,i)=>{
-    const k = t.sibuk ? MG.kerja.find(x=>x.id===t.sibuk) : null;
-    const pct = k ? Math.round((k.maju / k.tempoh)*100) : 0;
-    return `<div class="tangan ${t.sibuk?'sibuk':''}">
-      <div class="tn">${t.nama}</div>
-      <div class="tb">${k ? k.nama : "Tunggu arahan"}</div>
-      <div class="tp"><i style="width:${pct}%"></i></div>
-    </div>`;
-  }).join("");
+  // --- perabot atas
+  p.push(`<rect x="44" y="124" width="64" height="22" rx="3" fill="#9C6B4A"/>`);
+  p.push(`<rect x="44" y="114" width="64" height="12" rx="4" fill="#CFE0E6"/>`);
+  p.push(`<rect x="49" y="109" width="22" height="9" rx="4" fill="#F7EADA"/>`);
+  p.push(`<g id="selimut"><rect x="56" y="112" width="46" height="13" rx="6" fill="#B8D4DE"/></g>`);
+  p.push(`<rect x="138" y="104" width="42" height="44" fill="#6B4529"/>`);
+  p.push(`<line x1="159" y1="104" x2="159" y2="148" stroke="#4E3220" stroke-width="1.5"/>`);
+  p.push(`<circle cx="155" cy="126" r="2" fill="#E09B3D"/><circle cx="163" cy="126" r="2" fill="#E09B3D"/>`);
+  p.push(`<path d="M292 100 v12" stroke="#A9B3B8" stroke-width="2.5"/>`);
+  p.push(`<ellipse cx="292" cy="114" rx="10" ry="3.2" fill="#A9B3B8"/>`);
+  p.push(`<g id="airPancur" style="opacity:0">`);
+  [0,1,2,3,4].forEach(i=> p.push(`<line class="titis titis-${i%3}" x1="${283+i*5}" y1="118" x2="${282+i*5}" y2="138"
+      stroke="#CBE4ED" stroke-width="1.8" stroke-linecap="round"/>`));
+  p.push(`</g>`);
 
-  // kerja
-  el("kerjaGrid").innerHTML = MG.kerja.map(k=>{
-    const kunci = k.perlu.some(p => !MG.kerja.find(x=>x.id===p).siap);
-    const kelas = k.siap ? "siap" : k.buat ? "buat" : kunci ? "kunci" : "";
-    const tanda = k.siap ? "✓" : k.buat ? "⋯" : kunci ? "🔒" : "";
-    return `<button class="kerja ${kelas}" data-k="${k.id}" ${k.siap||k.buat||kunci?"disabled":""}>
-      <span class="tanda">${tanda}</span>
-      <div class="ke">${k.ikon}</div>
-      <span class="kn">${k.nama}</span>
-      <div class="kd">${k.tempoh.toFixed(1)}s</div>
-    </button>`;
-  }).join("");
+  // --- perabot bawah
+  p.push(`<rect x="40" y="236" width="68" height="32" fill="var(--kayu)"/>`);
+  p.push(`<rect x="40" y="230" width="68" height="8" fill="#B49877"/>`);
+  p.push(`<rect x="86" y="216" width="22" height="15" rx="3" fill="#D8D2C8"/>`);
+  p.push(`<rect x="120" y="244" width="64" height="5" rx="2" fill="#8B5E3C"/>`);
+  p.push(`<rect x="126" y="249" width="4" height="19" fill="#6B4529"/>`);
+  p.push(`<rect x="174" y="249" width="4" height="19" fill="#6B4529"/>`);
+  p.push(`<ellipse cx="142" cy="242" rx="10" ry="3.2" fill="#F2EDE2"/>`);
+  p.push(`<g id="wapSarapan" style="opacity:0">`);
+  [0,1,2].forEach(i=> p.push(`<ellipse class="wap" cx="${138+i*4}" cy="236" rx="2.6" ry="1.8" fill="#fff"/>`));
+  p.push(`</g>`);
+  p.push(`<rect x="266" y="222" width="44" height="46" fill="#7A5A3E"/>`);
+  [0,1,2].forEach(i=> p.push(`<line x1="266" y1="${238+i*14}" x2="310" y2="${238+i*14}" stroke="#5E4530" stroke-width="2"/>`));
+  p.push(`<g id="begAtasRak"><rect x="276" y="224" width="13" height="13" rx="3" fill="#C4553F"/></g>`);
+  // pintu + bas
+  p.push(`<rect x="316" y="214" width="26" height="54" rx="2" fill="#8B5E3C"/>`);
+  p.push(`<rect x="320" y="220" width="18" height="24" rx="2" fill="#B9D0DA" opacity=".5"/>`);
+  p.push(`<circle cx="337" cy="246" r="2.2" fill="#E09B3D"/>`);
+  p.push(`<g id="bas" transform="translate(66,0)">
+      <rect x="352" y="206" width="44" height="42" rx="6" fill="#E0B23D"/>
+      <rect x="357" y="212" width="15" height="14" rx="2" fill="#4A5560"/>
+      <rect x="376" y="212" width="15" height="14" rx="2" fill="#4A5560"/>
+      <circle cx="362" cy="252" r="6" fill="#3B3833"/>
+      <circle cx="386" cy="252" r="6" fill="#3B3833"/>
+    </g>`);
+  // lantai
+  p.push(`<rect x="30" y="278" width="312" height="8" fill="var(--kayu-gelap)"/>`);
 
-  el("kerjaGrid").querySelectorAll("[data-k]").forEach(b=>{
-    b.onclick = ()=> ambilKerja(b.dataset.k);
+  // --- zon boleh tekan
+  Object.entries(PENTAS).forEach(([id, st])=>{
+    if(!st.zw) return;
+    p.push(`<g class="zon" id="zon-${id}" data-stesen="${id}">
+      <rect class="kotak" x="${st.zx}" y="${st.zy}" width="${st.zw}" height="${st.zh}" rx="8"/>
+      <rect class="palang" x="${st.zx}" y="${st.zy}" width="${st.zw}" height="15"/>
+      <text class="tajukZon" x="${st.zx + st.zw/2}" y="${st.zy + 11}">${st.nama}</text>
+      <text class="masaZon" id="masa-${id}" x="${st.zx + st.zw/2}" y="${st.zy + st.zh - 4}"></text>
+    </g>`);
   });
 
-  const pct = (MG.masa / MG.hadMasa) * 100;
-  el("kBar").style.width = Math.max(0,pct) + "%";
-  el("kBar").className = pct < 28 ? "bahaya" : "";
-  el("kMasa").textContent = Math.max(0, MG.masa).toFixed(1) + "s";
+  // --- watak
+  p.push(`<g id="anakPagi"></g>`);
+  MG.ibubapa.forEach((o,i)=> p.push(`<g id="ib-${i}" class="ib"></g>`));
+
+  el("svgPagi").innerHTML = p.join("");
+  el("svgPagi").querySelectorAll("[data-stesen]").forEach(z=>{
+    z.addEventListener("click", ()=> tekanStesen(z.dataset.stesen));
+  });
+  kemaskiniRupaAnak();
+  MG.ibubapa.forEach((o,i)=> lukisIbubapa(i));
 }
 
-function ambilKerja(id){
-  const k = MG.kerja.find(x=>x.id===id);
-  if(!k || k.siap || k.buat) return;
-  if(k.perlu.some(p => !MG.kerja.find(x=>x.id===p).siap)) return;
-  const t = MG.tangan.find(x => !x.sibuk);
-  if(!t) return;
-  t.sibuk = id; k.buat = true;
+function kemaskiniRupaAnak(){
+  const g = el("anakPagi"); if(!g) return;
+  g.innerHTML = rupaAnak();
+}
+
+function lukisIbubapa(i){
+  const o = MG.ibubapa[i];
+  const g = el("ib-"+i); if(!g) return;
+  const dipilih = MG.pilih === i && !o.lemah;
+  g.innerHTML =
+    (dipilih ? `<circle class="pilihOrang" cx="0" cy="-14" r="19"/>` : ``) +
+    bentukWatak(o.warna) +
+    `<text x="0" y="12" font-size="9" font-weight="700" fill="#F2E6D5"
+       text-anchor="middle" opacity="${o.lemah ? .4 : .9}">${o.nama}</text>` +
+    (o.keadaan === "kerja"
+      ? `<circle class="cincin-bg" cx="0" cy="-36" r="9"/>
+         <circle class="cincin" id="cincin-${i}" cx="0" cy="-36" r="9"
+           stroke-dasharray="${2*Math.PI*9}" stroke-dashoffset="${2*Math.PI*9}"/>` : ``);
+  g.style.opacity = o.lemah ? .35 : 1;
+}
+
+/* ---------- memilih dan menghantar ---------- */
+function tekanOrang(i){
+  if(MG.ibubapa[i].lemah) return;
+  MG.pilih = i;
+  MG.ibubapa.forEach((_,j)=> lukisIbubapa(j));
   lukisKelam();
+}
+
+function tekanStesen(idStesen){
+  const k = MG.kerja.find(x => x.stesen === idStesen && !x.siap && !x.buat
+    && !x.perlu.some(pp => !MG.kerja.find(y=>y.id===pp).siap));
+  if(!k) return;
+  hantar(MG.pilih, k.id);
+}
+
+function hantar(iOrang, idKerja){
+  const o = MG.ibubapa[iOrang];
+  const k = MG.kerja.find(x=>x.id===idKerja);
+  if(!o || o.lemah || !k || k.siap || k.buat) return;
+  if(k.perlu.some(pp => !MG.kerja.find(y=>y.id===pp).siap)) return;
+  if(o.keadaan === "kerja") return;          // tengah buat benda lain
+
+  const st = PENTAS[k.stesen];
+  o.tugas = idKerja; o.keadaan = "jalan";
+  o.laluan = (o.y === st.y)
+    ? [{x:st.x, y:st.y}]
+    : [{x:TANGGA_X, y:o.y}, {x:TANGGA_X, y:st.y}, {x:st.x, y:st.y}];
+  k.buat = true;
+  lukisKelam();
+}
+
+/* ---------- pergerakan ---------- */
+function langkahGerak(ent, dt){
+  if(!ent.laluan || !ent.laluan.length) return false;
+  const t = ent.laluan[0];
+  const lajuX = 132, lajuY = 108;
+  let sampai = true;
+  if(Math.abs(t.x - ent.x) > 1){
+    const arah = Math.sign(t.x - ent.x);
+    ent.x += arah * Math.min(lajuX*dt, Math.abs(t.x - ent.x));
+    ent.hadap = arah;
+    sampai = false;
+  }
+  if(Math.abs(t.y - ent.y) > 1){
+    ent.y += Math.sign(t.y - ent.y) * Math.min(lajuY*dt, Math.abs(t.y - ent.y));
+    sampai = false;
+  }
+  if(sampai){ ent.x = t.x; ent.y = t.y; ent.laluan.shift(); }
+  return ent.laluan.length > 0;
 }
 
 function gelungKelam(now){
@@ -1149,22 +1391,148 @@ function gelungKelam(now){
   MG.masaAkhir = now;
   MG.masa -= dt;
 
-  MG.tangan.forEach(t=>{
-    if(!t.sibuk) return;
-    const k = MG.kerja.find(x=>x.id===t.sibuk);
-    k.maju += dt;
-    if(k.maju >= k.tempoh){ k.siap = true; k.buat = false; t.sibuk = null; }
+  MG.ibubapa.forEach((o,i)=>{
+    if(o.keadaan === "jalan"){
+      const masihJalan = langkahGerak(o, dt);
+      if(!masihJalan){
+        o.keadaan = "kerja";
+        lukisIbubapa(i);
+        // anak datang ke tempat kerja itu
+        const st = PENTAS[MG.kerja.find(k=>k.id===o.tugas).stesen];
+        MG.anak.laluan = (MG.anak.y === st.y)
+          ? [{x:st.x - 22, y:st.y}]
+          : [{x:TANGGA_X, y:MG.anak.y}, {x:TANGGA_X, y:st.y}, {x:st.x - 22, y:st.y}];
+      }
+    } else if(o.keadaan === "kerja"){
+      const k = MG.kerja.find(x=>x.id===o.tugas);
+      if(k){
+        k.maju += dt;
+        const c = el("cincin-"+i);
+        if(c){ const keliling = 2*Math.PI*9;
+          c.setAttribute("stroke-dashoffset", keliling * (1 - Math.min(1, k.maju/k.tempoh))); }
+        if(k.maju >= k.tempoh){
+          k.siap = true; k.buat = false;
+          if(MG.pakai[k.id] !== undefined){ MG.pakai[k.id] = true; kemaskiniRupaAnak(); }
+          o.keadaan = "lega"; o.tugas = null;
+          lukisIbubapa(i);
+          lukisKelam();
+        }
+      }
+    }
   });
 
-  lukisKelam();
+  langkahGerak(MG.anak, dt);
+  lukisPentas();
 
   if(MG.masa <= 0 || MG.kerja.every(k=>k.siap)){
     MG.jalan = false;
     cancelAnimationFrame(MG.raf);
-    setTimeout(habisKelam, 320);
+    // anak lari ke pintu
+    MG.anak.laluan = (MG.anak.y === Y_BAWAH)
+      ? [{x:PENTAS.pintu.x, y:Y_BAWAH}]
+      : [{x:TANGGA_X, y:MG.anak.y}, {x:TANGGA_X, y:Y_BAWAH}, {x:PENTAS.pintu.x, y:Y_BAWAH}];
+    const lariKeBas = (t)=>{
+      if(!langkahGerak(MG.anak, 0.032)){ lukisPentas(); setTimeout(habisKelam, 420); return; }
+      lukisPentas(); requestAnimationFrame(lariKeBas);
+    };
+    requestAnimationFrame(lariKeBas);
     return;
   }
   MG.raf = requestAnimationFrame(gelungKelam);
+}
+
+/* ---------- lukis pentas setiap bingkai ---------- */
+function lukisPentas(){
+  MG.ibubapa.forEach((o,i)=>{
+    const g = el("ib-"+i); if(!g) return;
+    g.setAttribute("transform", `translate(${o.x.toFixed(1)},${o.y.toFixed(1)}) scale(${o.hadap === -1 ? -1 : 1},1)`);
+    const mahu = "ib" + (o.keadaan === "jalan" ? " watak jalan" : o.keadaan === "kerja" ? " watak buat" : " watak");
+    if(g.getAttribute("class") !== mahu) g.setAttribute("class", mahu);
+  });
+
+  const a = el("anakPagi");
+  if(a){
+    a.setAttribute("transform", `translate(${MG.anak.x.toFixed(1)},${MG.anak.y.toFixed(1)}) scale(${MG.anak.hadap === -1 ? -1 : 1},1)`);
+    const sedang = MG.kerja.find(k=>k.buat && MG.ibubapa.some(o=>o.tugas===k.id && o.keadaan==="kerja"));
+    const gaya = MG.anak.laluan.length ? "watak jalan"
+      : sedang ? "watak aksi-" + ({kejut:"bangun",mandi:"mandi",baju:"tukar",makan:"makan",beg:"kemas",botol:"kemas"}[sedang.id] || "")
+      : MG.kerja.find(k=>k.id==="kejut").siap ? "watak" : "watak aksi-tidur";
+    if(a.getAttribute("class") !== gaya) a.setAttribute("class", gaya);
+  }
+
+  // kesan sekitar
+  const sedang = MG.kerja.find(k=>k.buat && MG.ibubapa.some(o=>o.tugas===k.id && o.keadaan==="kerja"));
+  const air = el("airPancur"), wap = el("wapSarapan"), beg = el("begAtasRak"), selimut = el("selimut");
+  if(air) air.style.opacity = (sedang && sedang.id === "mandi") ? "1" : "0";
+  if(wap) wap.style.opacity = (sedang && sedang.id === "makan") ? "1" : "0";
+  if(beg) beg.style.opacity = MG.pakai.beg ? "0" : "1";
+  if(selimut) selimut.style.opacity = MG.kerja.find(k=>k.id==="kejut").siap ? "0" : "1";
+
+  const bas = el("bas");
+  if(bas){
+    bas.style.transition = "transform 2.6s cubic-bezier(.3,0,.3,1)";
+    bas.setAttribute("transform", `translate(${(MG.masa/MG.hadMasa) < 0.55 ? 0 : 66},0)`);
+  }
+
+  // zon
+  Object.keys(PENTAS).forEach(id=>{
+    const z = el("zon-"+id); if(!z) return;
+    const k = MG.kerja.find(x=>x.stesen === id);
+    let kelas = "zon";
+    if(k){
+      if(k.siap) kelas += " siap";
+      else if(k.buat) kelas += " boleh";
+      else if(k.perlu.some(pp => !MG.kerja.find(y=>y.id===pp).siap)) kelas += " kunci";
+      else kelas += " boleh";
+    }
+    if(MG.zonKelas[id] !== kelas){ z.setAttribute("class", kelas); MG.zonKelas[id] = kelas; }
+    const m = el("masa-"+id);
+    if(m && k){
+      const teks = k.siap ? "siap" : k.buat ? "…" : k.tempoh.toFixed(1)+"s";
+      if(m.textContent !== teks) m.textContent = teks;
+    }
+  });
+
+  const pct = (MG.masa / MG.hadMasa) * 100;
+  el("kBar").style.width = Math.max(0,pct) + "%";
+  el("kBar").className = pct < 28 ? "bahaya" : "";
+  el("kMasa").textContent = Math.max(0, MG.masa).toFixed(1) + "s";
+}
+
+/* ---------- panel bawah: siapa, dan senarai tugas ---------- */
+function lukisKelam(){
+  el("tanganKotak").innerHTML = MG.ibubapa.map((o,i)=>{
+    const k = o.tugas ? MG.kerja.find(x=>x.id===o.tugas) : null;
+    const keadaan = o.lemah ? "Terlalu letih" : o.keadaan === "jalan" ? "Berjalan ke " + PENTAS[k.stesen].nama
+      : o.keadaan === "kerja" ? k.nama : "Tunggu arahan";
+    return `<button class="tangan ${MG.pilih===i && !o.lemah ?'sibuk':''} ${o.lemah?'tiada':''}" data-ib="${i}">
+      <div class="tn">${o.nama}</div>
+      <div class="tb">${keadaan}</div>
+    </button>`;
+  }).join("");
+  el("tanganKotak").querySelectorAll("[data-ib]").forEach(b=>{
+    b.onclick = ()=> tekanOrang(+b.dataset.ib);
+  });
+
+  el("kerjaGrid").innerHTML = MG.kerja.map(k=>{
+    const kunci = k.perlu.some(pp => !MG.kerja.find(x=>x.id===pp).siap);
+    const kelas = k.siap ? "siap" : k.buat ? "buat" : kunci ? "kunci" : "";
+    const tanda = k.siap ? "✓" : k.buat ? "⋯" : "";
+    return `<button class="kerja ${kelas}" data-k="${k.id}" ${k.siap||k.buat||kunci?"disabled":""}>
+      <span class="tanda">${tanda}</span>
+      ${ikon(k.ikon,22)}
+      <span class="kn">${k.nama}</span>
+      <div class="kd">${PENTAS[k.stesen].nama}</div>
+    </button>`;
+  }).join("");
+  el("kerjaGrid").querySelectorAll("[data-k]").forEach(b=>{
+    b.onclick = ()=> hantar(MG.pilih, b.dataset.k);
+  });
+
+  const o = MG.ibubapa[MG.pilih];
+  el("kArahan").innerHTML = o && !o.lemah
+    ? `<b>${o.nama}</b> dipilih. Tekan bilik atau tugas untuk hantar dia ke sana.`
+    : `Tekan nama seorang lagi.`;
 }
 
 function habisKelam(){
@@ -1202,7 +1570,7 @@ function habisKelam(){
 
   S.fasa = "siang";
   tunjukModal({
-    ikon: tak.length===0 ? "🚌" : "😮‍💨",
+    ikon: tak.length===0 ? "bas" : "penat",
     tajuk: tak.length===0 ? "Sempat!" : "Tak sempat semua",
     teks: baris.map(b=>b.t).join(" "),
     butang:"Pergi kerja",
@@ -1227,7 +1595,7 @@ function fasaPagi(){
     S.duit += gaji - bil;
     lukis();
     tunjukModal({
-      ikon:"💰", tajuk:"Gaji masuk, bil keluar",
+      ikon:"duit", tajuk:"Gaji masuk, bil keluar",
       teks:`Masuk ${rm(gaji)}. Terus tolak sewa ${rm(T.SEWA)}, utiliti ${rm(T.UTILITI)}, ansuran kereta ${rm(T.ANSURAN)} dan PTPTN ${rm(T.PTPTN)}${taska?`, dan taska ${S.anak.nama} ${rm(taska)} sebab dua-dua kerja`:""}. Baki ${rm(S.duit)} untuk ${T.HARI_AKHIR} hari.`,
       kesan:[{t:"+"+rm(gaji),k:"naik"},{t:"−"+rm(bil),k:"turun"}],
       butang:"Mula hari pertama",
@@ -1253,12 +1621,12 @@ function fasaSiang(){
 
   const bekerja = S.orang.filter(o=>o.kerja);
   const peristiwa = [
-    {t:"Mesyuarat tarik sampai pukul 1. Tak sempat makan betul.", e:(o)=>{o.tenaga=had(o.tenaga-8);}},
-    {t:"Bos marah depan orang pasal benda kecil.", e:(o)=>{o.tenaga=had(o.tenaga-12);}},
-    {t:"Projek jalan lancar hari ni. Rasa berguna.", e:(o)=>{o.tenaga=had(o.tenaga+6);}},
-    {t:"Rakan sekerja belanja makan tengah hari.", e:(o)=>{o.tenaga=had(o.tenaga+8);}},
-    {t:"Duit tinggal sikit, makan nasi putih dengan kuah je.", e:(o)=>{o.tenaga=had(o.tenaga-5);}},
-    {t:"Sempat tidur 20 minit dalam kereta masa rehat.", e:(o)=>{o.tenaga=had(o.tenaga+9);}}
+    {id:"mesyuarat", t:"Mesyuarat tarik sampai pukul 1. Tak sempat makan betul.", e:(o)=>{o.tenaga=had(o.tenaga-8);}},
+    {id:"marah",     t:"Bos marah depan orang pasal benda kecil.",                e:(o)=>{o.tenaga=had(o.tenaga-12);}},
+    {id:"lancar",    t:"Projek jalan lancar hari ni. Rasa berguna.",              e:(o)=>{o.tenaga=had(o.tenaga+6);}},
+    {id:"belanja",   t:"Rakan sekerja belanja makan tengah hari.",                e:(o)=>{o.tenaga=had(o.tenaga+8);}},
+    {id:"jimat",     t:"Duit tinggal sikit, makan nasi putih dengan kuah je.",    e:(o)=>{o.tenaga=had(o.tenaga-5);}},
+    {id:"kereta",    t:"Sempat tidur 20 minit dalam kereta masa rehat.",          e:(o)=>{o.tenaga=had(o.tenaga+9);}}
   ];
 
   let isi = `<div class="blok-tajuk"><h2>Siang</h2><span>Hari ${S.hari}</span></div>`;
@@ -1339,7 +1707,7 @@ function lukisPetang(){
       const tagKelas = t.tagWang ? "wang" : t.amaran ? "amaran" : "";
       const tag = t.tenaga < 0 ? "+"+Math.abs(t.tenaga)+" tenaga" : "−"+t.tenaga+" tenaga";
       isi += `<button class="tugas ${boleh?'':'tak'}" data-t="${t.id}" ${boleh?'':'disabled'}>
-        <span class="ikon">${t.ikon}</span>
+        <span class="ikon">${ikon(t.ikon,26)}</span>
         <span class="isi"><span class="jt">${nama}</span><span class="ks">${kesan}</span></span>
         <span class="tag ${tagKelas}">${tag}</span>
       </button>`;
@@ -1568,7 +1936,7 @@ function tamatBulan(){
 /* MODAL                                                               */
 /* ------------------------------------------------------------------ */
 function tunjukModal(o){
-  let h = `<span class="mi">${o.ikon||""}</span><h3>${o.tajuk}</h3><p>${o.teks}</p>`;
+  let h = `<span class="mi">${ikon(o.ikon,38)}</span><h3>${o.tajuk}</h3><p>${o.teks}</p>`;
   if(o.kesan) h += `<div class="kesan">${o.kesan.map(k=>`<em class="${k.k}">${k.t}</em>`).join("")}</div>`;
   h += `<div class="pil">`;
   if(o.pilihan){
