@@ -6,19 +6,19 @@
 <title>Sempat Tak?</title>
 <style>
   :root{
-    --latar:#FBEDF2; --kertas:#FFF7F2; --krim:#FDEFE4;
-    --jambu:#F2A6C0; --jambu-tua:#D9728F; --jambu-muda:#FBD3E0;
-    --lavender:#C7B6E6; --biru:#A6CDE8; --hijau:#A8D4A6; --hijau-tua:#6FAE78;
-    --kuning:#FAD98B; --kuning-tua:#E8B860;
-    --kayu:#DCB08E; --kayu-tua:#B98A68;
-    --garis:#6B4A5C; --teks:#5A3F4E; --teks-lembut:#8A7080;
+    --latar:#F2E8D2; --kertas:#FAF3E3; --krim:#F0E4CC;
+    --jambu:#E8A33D; --jambu-tua:#C87F2A; --jambu-muda:#F7E0B0;
+    --lavender:#A8C49A; --biru:#8FB8CC; --hijau:#7FA860; --hijau-tua:#3E5641;
+    --kuning:#EFC46A; --kuning-tua:#C8912F;
+    --kayu:#C98F5E; --kayu-tua:#9E6B3C;
+    --garis:#33302A; --teks:#33302A; --teks-lembut:#6E6456;
     --bulat:#FFFFFF;
     --padat:"Trebuchet MS","Segoe UI",ui-rounded,system-ui,sans-serif;
     --badan:ui-rounded,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;height:100%;}
-  body{font-family:var(--badan);background:#2E2230;color:var(--teks);
+  body{font-family:var(--badan);background:#2A2620;color:var(--teks);
     overscroll-behavior:none;-webkit-font-smoothing:antialiased;}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
 
@@ -29,7 +29,7 @@
 
   /* ---------- TAJUK ---------- */
   #tajuk{padding:22px 20px 28px;overflow-y:auto;
-    background:linear-gradient(170deg,#FBD3E0 0%,#F7E3EE 45%,#E8DFF2 100%);}
+    background:linear-gradient(170deg,#F7E0B0 0%,#F7E3EE 45%,#E8DFF2 100%);}
   .tajuk-art{display:block;margin:0 auto 10px;width:132px;height:auto;}
   #tajuk h1{font-family:var(--padat);font-size:46px;margin:0;line-height:.92;font-weight:800;
     letter-spacing:-1px;color:var(--jambu-tua);text-align:center;}
@@ -42,7 +42,7 @@
     transition:.12s;box-shadow:0 3px 0 var(--garis);}
   .opt small{display:block;color:var(--teks-lembut);font-size:12.5px;margin-top:3px;}
   .opt.pilihan{background:var(--jambu);box-shadow:0 3px 0 var(--jambu-tua);border-color:var(--garis);}
-  .opt.pilihan small{color:#6E3C50;}
+  .opt.pilihan small{color:#5A4A2E;}
   .opt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--garis);}
   .nama-baris{display:flex;gap:7px;}
   .nama-baris input{flex:1;min-width:0;background:var(--kertas);border:2.5px solid var(--garis);
@@ -50,9 +50,9 @@
     font-family:var(--badan);}
   .nama-baris input:focus{outline:none;border-color:var(--jambu-tua);}
   .mula{width:100%;background:var(--jambu-tua);color:#fff;font-family:var(--padat);font-weight:800;
-    font-size:23px;padding:15px;margin-top:8px;border-radius:18px;box-shadow:0 5px 0 #A8536B;
+    font-size:23px;padding:15px;margin-top:8px;border-radius:18px;box-shadow:0 5px 0 #9E6420;
     letter-spacing:.3px;}
-  .mula:active{transform:translateY(3px);box-shadow:0 2px 0 #A8536B;}
+  .mula:active{transform:translateY(3px);box-shadow:0 2px 0 #9E6420;}
 
   /* ---------- KEPALA ---------- */
   .kepala{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--kertas);
@@ -79,6 +79,26 @@
   .cakap.on{opacity:1;}
   .cakap b{color:var(--jambu-tua);}
 
+  /* ---------- MENU ALA SIMS ---------- */
+  .menu{position:absolute;z-index:5;min-width:224px;max-width:min(330px,92%);
+    background:var(--kertas);border:2.5px solid var(--garis);border-radius:16px;
+    box-shadow:0 5px 0 var(--garis);padding:7px;display:none;}
+  .menu.on{display:block;}
+  .menu-tajuk{font-size:11.5px;font-weight:800;color:var(--teks-lembut);padding:2px 6px 6px;}
+  .menu-baris{display:flex;align-items:center;gap:6px;padding:5px 4px;
+    border-top:2px solid var(--krim);}
+  .menu-baris .mt{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.2;}
+  .menu-baris .mt small{display:block;font-weight:600;font-size:11px;color:var(--teks-lembut);
+    margin-top:2px;line-height:1.25;}
+  .menu-baris .mb{display:flex;gap:5px;flex:0 0 auto;}
+  .menu-baris button{background:var(--kuning);border:2.5px solid var(--garis);border-radius:11px;
+    padding:8px 10px;font-size:12.5px;font-weight:800;min-width:46px;box-shadow:0 2.5px 0 var(--garis);}
+  .menu-baris button:active{transform:translateY(2px);box-shadow:0 .5px 0 var(--garis);}
+  .menu-baris button.ragu{background:var(--krim);}
+  .menu-baris button:disabled{background:var(--krim);opacity:.45;box-shadow:none;}
+  .menu-tutup{width:100%;margin-top:6px;padding:9px;border-radius:12px;background:var(--krim);
+    border:2.5px solid var(--garis);font-weight:800;font-size:13px;}
+
   /* ---------- BAR BILIK ---------- */
   .bar-bilik{display:flex;gap:5px;padding:7px 8px;background:var(--kertas);flex:0 0 auto;
     border-top:2.5px solid var(--garis);overflow-x:auto;}
@@ -100,7 +120,7 @@
   .kad.minta{background:var(--biru);box-shadow:0 3px 0 var(--garis);}
   .kad .nm{font-weight:800;font-size:14.5px;display:block;line-height:1.1;}
   .kad .st{font-size:11px;color:var(--teks-lembut);margin-top:2px;line-height:1.2;}
-  .kad.aku .st,.kad.minta .st{color:#6E4A58;}
+  .kad.aku .st,.kad.minta .st{color:#5A4A2E;}
   .kad .petak{display:flex;gap:3px;margin-top:5px;}
   .kad .petak i{width:13px;height:9px;border:2px solid var(--garis);border-radius:3px;background:transparent;}
   .kad .petak i.ada{background:var(--jambu-tua);}
@@ -109,9 +129,9 @@
   .m2 .pp{display:flex;gap:2px;flex:1;}
   .m2 .pp i{flex:1;height:9px;border:2px solid var(--garis);border-radius:3px;background:transparent;}
   .teruskan{width:100%;background:var(--hijau-tua);color:#fff;font-family:var(--padat);font-weight:800;
-    font-size:19px;padding:12px;border-radius:16px;box-shadow:0 4px 0 #4E8456;}
-  .teruskan:active{transform:translateY(2px);box-shadow:0 2px 0 #4E8456;}
-  .teruskan.kuning{background:var(--kuning);color:var(--teks);box-shadow:0 4px 0 #C9A85E;}
+    font-size:19px;padding:12px;border-radius:16px;box-shadow:0 4px 0 #2E4232;}
+  .teruskan:active{transform:translateY(2px);box-shadow:0 2px 0 #2E4232;}
+  .teruskan.kuning{background:var(--kuning);color:var(--teks);box-shadow:0 4px 0 #B08428;}
 
   /* ---------- OBJEK BOLEH TEKAN ---------- */
   .obj{cursor:pointer;}
@@ -205,13 +225,13 @@
 
 <section class="skrin on" id="tajuk">
   <svg class="tajuk-art" viewBox="0 0 150 104" aria-hidden="true"
-       stroke="#6B4A5C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M14 44 L75 10 L136 44 Z" fill="#F2A6C0"/>
-    <rect x="26" y="44" width="98" height="50" rx="7" fill="#FFF7F2"/>
-    <rect x="37" y="53" width="20" height="15" rx="4" fill="#FAD98B"/>
-    <rect x="93" y="53" width="20" height="15" rx="4" fill="#A6CDE8"/>
-    <rect x="66" y="74" width="18" height="20" rx="4" fill="#A8D4A6"/>
-    <circle cx="75" cy="32" r="4" fill="#FFF7F2"/>
+       stroke="#33302A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 44 L75 10 L136 44 Z" fill="#E8A33D"/>
+    <rect x="26" y="44" width="98" height="50" rx="7" fill="#FAF3E3"/>
+    <rect x="37" y="53" width="20" height="15" rx="4" fill="#EFC46A"/>
+    <rect x="93" y="53" width="20" height="15" rx="4" fill="#8FB8CC"/>
+    <rect x="66" y="74" width="18" height="20" rx="4" fill="#7FA860"/>
+    <circle cx="75" cy="32" r="4" fill="#FAF3E3"/>
   </svg>
   <h1>Sempat Tak?</h1>
   <p class="sub">Satu rumah. Dua orang. Masa tak pernah cukup.</p>
@@ -255,6 +275,7 @@
   <div class="pentas" id="pentas">
     <svg id="svgBilik" viewBox="0 0 400 460" preserveAspectRatio="xMidYMax slice"></svg>
     <div class="cakap" id="cakap"></div>
+    <div class="menu" id="menu"></div>
   </div>
   <div class="bar-bilik" id="barBilik"></div>
   <div class="bawah">
@@ -328,12 +349,12 @@ const rawak=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------------- BILIK ---------------- */
 const BILIK = {
-  bilikAnak:{nama:"Bilik anak", ikon:"katil",    dinding:"#F7D7E4", lantai:"#E8C3A8"},
-  bilikAir: {nama:"Bilik air",  ikon:"pancuran", dinding:"#CDE6F2", lantai:"#D8E4EA"},
-  bilikTidur:{nama:"Bilik",     ikon:"almari",   dinding:"#E2D7F2", lantai:"#E0C4A6"},
-  dapur:    {nama:"Dapur",      ikon:"periuk",   dinding:"#FBE6C8", lantai:"#E6D2B8"},
-  ruangTamu:{nama:"Ruang tamu", ikon:"sofa",     dinding:"#D9EEDA", lantai:"#E4CBA9"},
-  luar:     {nama:"Luar",       ikon:"pintu",    dinding:"#BFE0EF", lantai:"#B9D49A"}
+  bilikAnak:{nama:"Bilik anak", ikon:"katil",    dinding:"#F3E2B8", lantai:"#C98F5E"},
+  bilikAir: {nama:"Bilik air",  ikon:"pancuran", dinding:"#BFD9E8", lantai:"#E0DCCB"},
+  bilikTidur:{nama:"Bilik",     ikon:"almari",   dinding:"#DCE6CF", lantai:"#C08A58"},
+  dapur:    {nama:"Dapur",      ikon:"periuk",   dinding:"#F5E6C8", lantai:"#CFAE86"},
+  ruangTamu:{nama:"Ruang tamu", ikon:"sofa",     dinding:"#DFEAD0", lantai:"#C9985F"},
+  luar:     {nama:"Luar",       ikon:"pintu",    dinding:"#BFD9E8", lantai:"#9DBF72"}
 };
 const URUT_BILIK = ["bilikAnak","bilikAir","bilikTidur","dapur","ruangTamu","luar"];
 
@@ -366,7 +387,7 @@ const TUGAS = {
 };
 
 /* ---------------- KEADAAN ---------------- */
-let S = null, WATAK = {}, aksi = null, raf = null, masaAkhir = 0;
+let S = null, raf = null, masaAkhir = 0;
 
 function baru(n1,n2,na,aku,mod){
   const dua = mod==="dua";
@@ -400,22 +421,22 @@ function bentukOrang(warna, kecil, mata){
   const s = kecil ? 0.86 : 1.1;
   return `<g transform="scale(${s})">
     <ellipse cx="0" cy="2" rx="13" ry="4" fill="rgba(107,74,92,.18)"/>
-    <rect class="kaki kaki-a" x="-6" y="-9" width="5" height="11" rx="2.5" fill="#8A6A78"/>
-    <rect class="kaki kaki-b" x="1" y="-9" width="5" height="11" rx="2.5" fill="#8A6A78"/>
+    <rect class="kaki kaki-a" x="-6" y="-9" width="5" height="11" rx="2.5" fill="#6E5B44"/>
+    <rect class="kaki kaki-b" x="1" y="-9" width="5" height="11" rx="2.5" fill="#6E5B44"/>
     <rect class="tgn tgn-a" x="-12" y="-28" width="4.6" height="14" rx="2.3" fill="${warna}"/>
-    <rect x="-8" y="-30" width="16" height="23" rx="7" fill="${warna}" stroke="#6B4A5C" stroke-width="2"/>
+    <rect x="-8" y="-30" width="16" height="23" rx="7" fill="${warna}" stroke="#33302A" stroke-width="2"/>
     <rect class="tgn tgn-b" x="7.4" y="-28" width="4.6" height="14" rx="2.3" fill="${warna}"/>
-    <circle cx="0" cy="-38" r="9.5" fill="#FBE0D0" stroke="#6B4A5C" stroke-width="2"/>
-    <path d="M-9.5 -40a9.5 9.5 0 0 1 19 0 9.5 9.5 0 0 0-19 0z" fill="#6B4A5C"/>
-    <path d="M-9.4 -39.5q9.4 -7 18.8 0 0 -9.5 -9.4 -9.5t-9.4 9.5z" fill="#6B4A5C"/>
-    ${mata!==false?`<circle cx="-3.4" cy="-36.5" r="1.7" fill="#5A3F4E"/>
-      <circle cx="3.4" cy="-36.5" r="1.7" fill="#5A3F4E"/>
-      <ellipse cx="-6.6" cy="-33.6" rx="2.2" ry="1.4" fill="#F2A6C0" opacity=".75"/>
-      <ellipse cx="6.6" cy="-33.6" rx="2.2" ry="1.4" fill="#F2A6C0" opacity=".75"/>`:``}
+    <circle cx="0" cy="-38" r="9.5" fill="#F2D9B8" stroke="#33302A" stroke-width="2"/>
+    <path d="M-9.5 -40a9.5 9.5 0 0 1 19 0 9.5 9.5 0 0 0-19 0z" fill="#33302A"/>
+    <path d="M-9.4 -39.5q9.4 -7 18.8 0 0 -9.5 -9.4 -9.5t-9.4 9.5z" fill="#33302A"/>
+    ${mata!==false?`<circle cx="-3.4" cy="-36.5" r="1.7" fill="#33302A"/>
+      <circle cx="3.4" cy="-36.5" r="1.7" fill="#33302A"/>
+      <ellipse cx="-6.6" cy="-33.6" rx="2.2" ry="1.4" fill="#E8A33D" opacity=".75"/>
+      <ellipse cx="6.6" cy="-33.6" rx="2.2" ry="1.4" fill="#E8A33D" opacity=".75"/>`:``}
   </g>`;
 }
 
-const G = "#6B4A5C";             // warna garis
+const G = "#33302A";             // warna garis
 const sv = (d,f,w)=>`<path d="${d}" fill="${f}" stroke="${G}" stroke-width="${w||2.5}" stroke-linejoin="round"/>`;
 const sr = (x,y,w,h,r,f,sw)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||4}" fill="${f}"
   stroke="${G}" stroke-width="${sw||2.5}"/>`;
@@ -426,114 +447,114 @@ function perabot(bilik){
   const sp = S.sepah;
   if(bilik==="bilikAnak"){
     p.push(`<g class="obj" data-objek="katil"><path class="glow" d="M70 230h120v62H70z"/>
-      ${sr(70,246,120,46,8,"#DCB08E")}${sr(70,230,120,22,8,"#FBD3E0")}
-      ${sr(80,224,40,16,7,"#FFF7F2")}
-      ${S.pagi.kerja.kejut && S.pagi.kerja.kejut.siap ? "" : sr(96,236,86,18,8,"#C7B6E6")}</g>`);
+      ${sr(70,246,120,46,8,"#C98F5E")}${sr(70,230,120,22,8,"#F7E0B0")}
+      ${sr(80,224,40,16,7,"#FAF3E3")}
+      ${S.pagi.kerja.kejut && S.pagi.kerja.kejut.siap ? "" : sr(96,236,86,18,8,"#A8C49A")}</g>`);
     p.push(`<g class="obj" data-objek="rak"><path class="glow" d="M240 196h98v96h-98z"/>
-      ${sr(240,196,98,96,8,"#D9A882")}
+      ${sr(240,196,98,96,8,"#BE8550")}
       <path d="M240 228h98M240 260h98" stroke="${G}" stroke-width="2.5"/>
-      ${sr(250,204,16,22,3,"#F2A6C0")}${sr(270,204,14,22,3,"#A6CDE8")}${sr(288,206,13,20,3,"#FAD98B")}
-      ${S.pagi.pakai && S.pagi.pakai.beg ? "" : sr(298,236,28,22,6,"#F2A6C0")}</g>`);
+      ${sr(250,204,16,22,3,"#E8A33D")}${sr(270,204,14,22,3,"#8FB8CC")}${sr(288,206,13,20,3,"#EFC46A")}
+      ${S.pagi.pakai && S.pagi.pakai.beg ? "" : sr(298,236,28,22,6,"#E8A33D")}</g>`);
   }
   if(bilik==="bilikAir"){
     p.push(`<g class="obj" data-objek="pancuran"><path class="glow" d="M96 150h90v142H96z"/>
       <path d="M140 150v22" stroke="${G}" stroke-width="4"/>
-      ${sv("M118 176h46a4 4 0 0 1-4 10h-38a4 4 0 0 1-4-10z","#C9D6DE")}
-      ${sr(96,252,92,40,8,"#EAF3F7")}
+      ${sv("M118 176h46a4 4 0 0 1-4 10h-38a4 4 0 0 1-4-10z","#B6BFAE")}
+      ${sr(96,252,92,40,8,"#E4EAE0")}
       <g id="airPancur" style="opacity:0">
       ${[0,1,2,3].map(i=>`<line class="titis titis-${i%3}" x1="${124+i*10}" y1="192" x2="${122+i*10}" y2="230"
-        stroke="#A6CDE8" stroke-width="4" stroke-linecap="round"/>`).join("")}</g></g>`);
+        stroke="#8FB8CC" stroke-width="4" stroke-linecap="round"/>`).join("")}</g></g>`);
     p.push(`<g class="obj" data-objek="mesin"><path class="glow" d="M244 196h92v96h-92z"/>
-      ${sr(244,196,92,96,10,"#EFF4F7")}<circle cx="290" cy="248" r="27" fill="#A6CDE8" stroke="${G}" stroke-width="2.5"/>
-      <circle cx="290" cy="248" r="16" fill="#D8ECF5" stroke="${G}" stroke-width="2"/>
-      ${sr(254,206,26,12,5,"#FBD3E0")}
-      ${sp.baju>0 ? sr(300,206,26,14,6,"#F2A6C0") : ""}</g>`);
+      ${sr(244,196,92,96,10,"#EDE7D6")}<circle cx="290" cy="248" r="27" fill="#8FB8CC" stroke="${G}" stroke-width="2.5"/>
+      <circle cx="290" cy="248" r="16" fill="#CFE0D6" stroke="${G}" stroke-width="2"/>
+      ${sr(254,206,26,12,5,"#F7E0B0")}
+      ${sp.baju>0 ? sr(300,206,26,14,6,"#E8A33D") : ""}</g>`);
   }
   if(bilik==="bilikTidur"){
     p.push(`<g class="obj" data-objek="almari"><path class="glow" d="M70 160h104v132H70z"/>
-      ${sr(70,160,104,132,10,"#C99A72")}<path d="M122 160v132" stroke="${G}" stroke-width="2.5"/>
+      ${sr(70,160,104,132,10,"#A97848")}<path d="M122 160v132" stroke="${G}" stroke-width="2.5"/>
       <circle cx="114" cy="226" r="3.4" fill="${G}"/><circle cx="130" cy="226" r="3.4" fill="${G}"/></g>`);
     p.push(`<g class="obj" data-objek="katilBesar"><path class="glow" d="M212 226h130v66H212z"/>
-      ${sr(212,242,130,50,8,"#C99A72")}${sr(212,226,130,22,8,"#E2D7F2")}
-      ${sr(222,220,44,16,7,"#FFF7F2")}${sr(278,220,44,16,7,"#FFF7F2")}
-      ${sp.baju>=3 ? sr(246,230,64,16,8,"#F2A6C0") : ""}</g>`);
+      ${sr(212,242,130,50,8,"#A97848")}${sr(212,226,130,22,8,"#DCE6CF")}
+      ${sr(222,220,44,16,7,"#FAF3E3")}${sr(278,220,44,16,7,"#FAF3E3")}
+      ${sp.baju>=3 ? sr(246,230,64,16,8,"#E8A33D") : ""}</g>`);
   }
   if(bilik==="dapur"){
     p.push(`<g class="obj" data-objek="sinki"><path class="glow" d="M54 212h108v80H54z"/>
-      ${sr(54,228,108,64,8,"#D9A882")}${sr(54,212,108,18,6,"#EFE4D6")}
-      ${sr(70,214,52,14,4,"#C9D6DE")}
+      ${sr(54,228,108,64,8,"#BE8550")}${sr(54,212,108,18,6,"#E8DCC2")}
+      ${sr(70,214,52,14,4,"#B6BFAE")}
       <path d="M86 214v-16q0-6 8-6h12" stroke="${G}" stroke-width="3.5" fill="none"/>
       ${Array.from({length:Math.min(sp.pinggan,4)},(_,i)=>
-        `<ellipse cx="96" cy="${210-i*7}" rx="${24-i}" ry="5" fill="#FFF7F2" stroke="${G}" stroke-width="2"/>`).join("")}</g>`);
+        `<ellipse cx="96" cy="${210-i*7}" rx="${24-i}" ry="5" fill="#FAF3E3" stroke="${G}" stroke-width="2"/>`).join("")}</g>`);
     p.push(`<g class="obj" data-objek="periuk"><path class="glow" d="M186 208h74v84h-74z"/>
-      ${sr(186,232,74,60,8,"#D9A882")}${sr(192,208,62,26,7,"#EFE4D6")}
-      ${sr(202,196,42,14,5,"#C9D6DE")}
+      ${sr(186,232,74,60,8,"#BE8550")}${sr(192,208,62,26,7,"#E8DCC2")}
+      ${sr(202,196,42,14,5,"#B6BFAE")}
       <g id="wapMasak" style="opacity:0">
       ${[0,1].map(i=>`<ellipse class="wap" cx="${214+i*14}" cy="190" rx="7" ry="5" fill="#fff"/>`).join("")}</g></g>`);
     p.push(`<g class="obj" data-objek="meja"><path class="glow" d="M274 232h86v60h-86z"/>
-      ${sr(274,232,86,12,5,"#C99A72")}${sr(282,244,10,48,3,"#B98A68")}${sr(342,244,10,48,3,"#B98A68")}
-      <ellipse cx="302" cy="230" rx="18" ry="6" fill="#FFF7F2" stroke="${G}" stroke-width="2"/></g>`);
+      ${sr(274,232,86,12,5,"#A97848")}${sr(282,244,10,48,3,"#9E6B3C")}${sr(342,244,10,48,3,"#9E6B3C")}
+      <ellipse cx="302" cy="230" rx="18" ry="6" fill="#FAF3E3" stroke="${G}" stroke-width="2"/></g>`);
     p.push(`<g class="obj" data-objek="petiAis"><path class="glow" d="M24 150h56v142H24z"/>
-      ${sr(24,150,56,142,10,"#EFF4F7")}<path d="M24 206h56" stroke="${G}" stroke-width="2.5"/>
+      ${sr(24,150,56,142,10,"#EDE7D6")}<path d="M24 206h56" stroke="${G}" stroke-width="2.5"/>
       <path d="M68 176v18M68 218v18" stroke="${G}" stroke-width="3.5"/></g>`);
   }
   if(bilik==="ruangTamu"){
     p.push(`<g class="obj" data-objek="sofa"><path class="glow" d="M56 214h150v80H56z"/>
-      ${sr(56,230,150,52,12,"#A8D4A6")}${sr(62,214,138,26,10,"#BCDEB8")}
-      ${sr(48,222,18,56,8,"#8FC48E")}${sr(196,222,18,56,8,"#8FC48E")}
-      ${sp.baju>=3 ? sr(84,216,56,16,8,"#F2A6C0") : ""}</g>`);
+      ${sr(56,230,150,52,12,"#7FA860")}${sr(62,214,138,26,10,"#9BC47E")}
+      ${sr(48,222,18,56,8,"#6B9450")}${sr(196,222,18,56,8,"#6B9450")}
+      ${sp.baju>=3 ? sr(84,216,56,16,8,"#E8A33D") : ""}</g>`);
     p.push(`<g class="obj" data-objek="lantai"><path class="glow" d="M232 236h128v58H232z"/>
       ${sr(232,236,128,58,10,"rgba(255,255,255,.01)",0)}
       ${Array.from({length:Math.min(S.sepah.ruang,5)},(_,i)=>
         `<circle cx="${248+i*26}" cy="${272+(i%2)*10}" r="11"
-          fill="${["#F2A6C0","#FAD98B","#A6CDE8","#C7B6E6","#A8D4A6"][i%5]}" stroke="${G}" stroke-width="2.5"/>`).join("")}
-      ${S.sepah.ruang===0?`<text x="296" y="274" font-size="13" fill="#8A7080" text-anchor="middle" font-weight="700">lega</text>`:""}</g>`);
-    p.push(`${sr(292,150,78,54,8,"#6B5560")}${sr(300,158,62,38,4,S.fasa==="malam"?"#A6CDE8":"#9A8E96")}`);
+          fill="${["#E8A33D","#EFC46A","#8FB8CC","#A8C49A","#7FA860"][i%5]}" stroke="${G}" stroke-width="2.5"/>`).join("")}
+      ${S.sepah.ruang===0?`<text x="296" y="274" font-size="13" fill="#6E6456" text-anchor="middle" font-weight="700">lega</text>`:""}</g>`);
+    p.push(`${sr(292,150,78,54,8,"#4A443A")}${sr(300,158,62,38,4,S.fasa==="malam"?"#8FB8CC":"#8A8276")}`);
     p.push(`<line x1="200" y1="92" x2="200" y2="112" stroke="${G}" stroke-width="3.5"/>
-      <g class="kipas-bilah"><ellipse cx="200" cy="114" rx="52" ry="5" fill="#E2D7F2" stroke="${G}" stroke-width="2.5"/>
-      <ellipse cx="200" cy="114" rx="5" ry="52" fill="#D6C8EC" stroke="${G}" stroke-width="2.5"/></g>
-      <circle cx="200" cy="114" r="7" fill="#C7B6E6" stroke="${G}" stroke-width="2.5"/>`);
+      <g class="kipas-bilah"><ellipse cx="200" cy="114" rx="52" ry="5" fill="#DCE6CF" stroke="${G}" stroke-width="2.5"/>
+      <ellipse cx="200" cy="114" rx="5" ry="52" fill="#C8D8B8" stroke="${G}" stroke-width="2.5"/></g>
+      <circle cx="200" cy="114" r="7" fill="#A8C49A" stroke="${G}" stroke-width="2.5"/>`);
   }
   if(bilik==="luar"){
     p.push(`<g class="obj" data-objek="pintu"><path class="glow" d="M72 142h84v150H72z"/>
-      ${sr(72,142,84,150,10,"#D9A882")}${sr(84,156,60,54,6,"#CDE6F2")}
+      ${sr(72,142,84,150,10,"#BE8550")}${sr(84,156,60,54,6,"#BFD9E8")}
       <circle cx="140" cy="236" r="4.4" fill="${G}"/></g>`);
     p.push(`<g class="obj" data-objek="jemuran"><path class="glow" d="M200 150h168v120H200z"/>
       <path d="M206 170h156" stroke="${G}" stroke-width="3.5"/>
       ${S.sepah.baju===0 && !S.bajuDiangkat
-        ? ["#F2A6C0","#A6CDE8","#FAD98B","#A8D4A6"].map((c,i)=>
+        ? ["#E8A33D","#8FB8CC","#EFC46A","#7FA860"].map((c,i)=>
             sr(214+i*40,170,32,46,7,c)).join("")
-        : `<text x="284" y="206" font-size="13" fill="#6B4A5C" text-anchor="middle" font-weight="700">tali kosong</text>`}
-      ${sr(202,160,8,132,4,"#B98A68")}${sr(358,160,8,132,4,"#B98A68")}</g>`);
-    p.push(`<g id="bas" transform="translate(140,0)">${sr(330,196,76,66,14,"#FAD98B")}
-      ${sr(340,208,24,22,6,"#CDE6F2")}${sr(372,208,24,22,6,"#CDE6F2")}
-      <circle cx="350" cy="268" r="11" fill="#6B5560" stroke="${G}" stroke-width="2.5"/>
-      <circle cx="386" cy="268" r="11" fill="#6B5560" stroke="${G}" stroke-width="2.5"/></g>`);
+        : `<text x="284" y="206" font-size="13" fill="#33302A" text-anchor="middle" font-weight="700">tali kosong</text>`}
+      ${sr(202,160,8,132,4,"#9E6B3C")}${sr(358,160,8,132,4,"#9E6B3C")}</g>`);
+    p.push(`<g id="bas" transform="translate(140,0)">${sr(330,196,76,66,14,"#EFC46A")}
+      ${sr(340,208,24,22,6,"#BFD9E8")}${sr(372,208,24,22,6,"#BFD9E8")}
+      <circle cx="350" cy="268" r="11" fill="#4A443A" stroke="${G}" stroke-width="2.5"/>
+      <circle cx="386" cy="268" r="11" fill="#4A443A" stroke="${G}" stroke-width="2.5"/></g>`);
   }
   return p.join("");
 }
 
 function hiasan(bilik){
   const p=[];
-  const tingkap=(x,y,w,h,langit)=>sr(x,y,w,h,8,langit||"#CDE6F2")
+  const tingkap=(x,y,w,h,langit)=>sr(x,y,w,h,8,langit||"#BFD9E8")
     +`<path d="M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}" stroke="${G}" stroke-width="2.5"/>`;
-  const jam=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#FFF7F2" stroke="${G}" stroke-width="2.5"/>
+  const jam=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#FAF3E3" stroke="${G}" stroke-width="2.5"/>
     <path d="M${x} ${y-9}v9l6 4" stroke="${G}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  const gambar=(x,y,c)=>sr(x,y,46,36,6,"#FFF7F2")+sr(x+5,y+5,36,26,3,c);
-  if(bilik==="bilikAnak"){ p.push(tingkap(238,48,86,66)); p.push(gambar(72,56,"#A8D4A6"));
-    p.push(`<circle cx="140" cy="128" r="6" fill="#FAD98B" stroke="${G}" stroke-width="2"/>`); }
-  if(bilik==="bilikAir"){ p.push(sr(96,48,92,62,8,"#EAF3F7"));
-    p.push(`<path d="M106 58h72v42h-72z" fill="#D8ECF5" stroke="${G}" stroke-width="2"/>`);
+  const gambar=(x,y,c)=>sr(x,y,46,36,6,"#FAF3E3")+sr(x+5,y+5,36,26,3,c);
+  if(bilik==="bilikAnak"){ p.push(tingkap(238,48,86,66)); p.push(gambar(72,56,"#7FA860"));
+    p.push(`<circle cx="140" cy="128" r="6" fill="#EFC46A" stroke="${G}" stroke-width="2"/>`); }
+  if(bilik==="bilikAir"){ p.push(sr(96,48,92,62,8,"#E4EAE0"));
+    p.push(`<path d="M106 58h72v42h-72z" fill="#CFE0D6" stroke="${G}" stroke-width="2"/>`);
     p.push(tingkap(258,54,76,56)); }
   if(bilik==="bilikTidur"){ p.push(tingkap(222,48,96,70)); p.push(jam(100,78)); }
   if(bilik==="dapur"){ p.push(jam(118,66));
-    p.push(sr(196,52,150,14,5,"#D9A882"));
-    [0,1,2].forEach(i=>p.push(sr(208+i*46,30,30,24,5,["#F2A6C0","#A8D4A6","#A6CDE8"][i]))); }
-  if(bilik==="ruangTamu"){ p.push(gambar(62,54,"#F2A6C0")); p.push(gambar(122,62,"#A6CDE8"));
+    p.push(sr(196,52,150,14,5,"#BE8550"));
+    [0,1,2].forEach(i=>p.push(sr(208+i*46,30,30,24,5,["#E8A33D","#7FA860","#8FB8CC"][i]))); }
+  if(bilik==="ruangTamu"){ p.push(gambar(62,54,"#E8A33D")); p.push(gambar(122,62,"#8FB8CC"));
     p.push(tingkap(258,48,92,64)); }
-  if(bilik==="luar"){ p.push(`<circle cx="320" cy="56" r="26" fill="#FAD98B" stroke="${G}" stroke-width="2.5"/>`);
-    p.push(`<ellipse cx="120" cy="60" rx="44" ry="20" fill="#FFF7F2" stroke="${G}" stroke-width="2.5"/>`);
-    p.push(`<ellipse cx="170" cy="70" rx="30" ry="15" fill="#FFF7F2" stroke="${G}" stroke-width="2.5"/>`); }
+  if(bilik==="luar"){ p.push(`<circle cx="320" cy="56" r="26" fill="#EFC46A" stroke="${G}" stroke-width="2.5"/>`);
+    p.push(`<ellipse cx="120" cy="60" rx="44" ry="20" fill="#FAF3E3" stroke="${G}" stroke-width="2.5"/>`);
+    p.push(`<ellipse cx="170" cy="70" rx="30" ry="15" fill="#FAF3E3" stroke="${G}" stroke-width="2.5"/>`); }
   return p.join("");
 }
 
@@ -546,7 +567,7 @@ function lukisBilik(){
   // dua dinding bertemu di sudut: yang kanan lebih gelap sedikit
   p.push(`<rect x="0" y="0" width="200" height="330" fill="${b.dinding}"/>`);
   p.push(`<rect x="200" y="0" width="200" height="330" fill="${b.dinding}"/>`);
-  p.push(`<rect x="200" y="0" width="200" height="330" fill="#6B4A5C" opacity=".1"/>`);
+  p.push(`<rect x="200" y="0" width="200" height="330" fill="#33302A" opacity=".1"/>`);
   p.push(`<path d="M200 0v330" stroke="${G}" stroke-width="3" opacity=".5"/>`);
   // skirting bersudut memberi kesan dalam
   p.push(`<path d="M0 312 L200 330 L400 312" fill="none" stroke="${G}" stroke-width="2.5" opacity=".4"/>`);
@@ -554,20 +575,18 @@ function lukisBilik(){
   p.push(`<path d="M0 330h400" stroke="${G}" stroke-width="3"/>`);
   for(let i=0;i<9;i++)
     p.push(`<path d="M${-70+i*62} 460 L${30+i*62} 330" stroke="${G}" stroke-width="1.5" opacity=".18"/>`);
-  if(malam) p.push(`<rect x="0" y="0" width="400" height="460" fill="#2C2440" opacity=".38"/>`);
+  if(malam) p.push(`<rect x="0" y="0" width="400" height="460" fill="#2A2A20" opacity=".38"/>`);
   p.push(`<g transform="translate(0,38)">${hiasan(S.bilik)}${perabot(S.bilik)}</g>`);
   p.push(`<g id="lapisWatak"></g>`);
   p.push(`<g id="lapisLencana"></g>`);
+  p.push(`<g id="lapisSentuh"></g>`);
   el("svgBilik").innerHTML = p.join("");
   el("svgBilik").style.filter = teduh < 1 ? `brightness(${teduh})` : "";
-  el("svgBilik").querySelectorAll("[data-objek]").forEach(o=>
-    o.addEventListener("click", ()=> tekanObjek(o.dataset.objek)));
-  lukisWatak(); lukisLencana();
+  lukisWatak(); lukisLencana(); lukisSentuh();
 }
 
 /* ---------------- WATAK DALAM BILIK ---------------- */
 const POS = {aku:{x:116,y:412}, pasangan:{x:288,y:412}, anak:{x:202,y:406}};
-// pusat setiap objek selepas perabot dialih turun 38px
 const OBJ = {
   katil:{x:130,y:262}, rak:{x:289,y:228},
   pancuran:{x:141,y:214}, mesin:{x:290,y:228},
@@ -576,65 +595,110 @@ const OBJ = {
   sofa:{x:131,y:248}, lantai:{x:296,y:268},
   pintu:{x:114,y:178}, jemuran:{x:284,y:186}
 };
+const NAMA_OBJ = {katil:"Katil", rak:"Rak buku", pancuran:"Pancuran", mesin:"Mesin basuh",
+  almari:"Almari", katilBesar:"Katil", sinki:"Sinki", periuk:"Dapur masak", meja:"Meja makan",
+  petiAis:"Peti ais", sofa:"Sofa", lantai:"Lantai", pintu:"Pintu", jemuran:"Jemuran"};
+
+// dua orang boleh buat kerja serentak; setiap seorang ada barisannya sendiri
+let AKSI = {aku:null, pasangan:null};
+let BARIS = {aku:[], pasangan:[]};
+
 function diBilik(siapa){
-  // siapa: 'aku' | 'pasangan' | 'anak'  -> bilik mereka sekarang
   if(siapa==="aku") return S.bilik;
   if(siapa==="pasangan"){
     const p = kuPasangan();
     if(S.fasa==="siang" && p.kerja) return null;
-    return p.bilikSekarang || "ruangTamu";
+    return p.bilikSekarang || S.bilik;
   }
   if(S.fasa==="siang") return null;
-  return S.anakBilik || (S.fasa==="malam" ? "bilikAnak" : "ruangTamu");
+  return S.anakBilik || "ruangTamu";
 }
+
+/* anak baring: pose sendiri, bukan figura berdiri yang diputar */
+function anakBaring(){
+  return `<g>
+    <ellipse cx="0" cy="4" rx="34" ry="7" fill="rgba(51,48,42,.14)"/>
+    <rect x="-40" y="-16" width="30" height="18" rx="8" fill="#FAF3E3" stroke="${G}" stroke-width="2.5"/>
+    <rect x="-16" y="-14" width="54" height="17" rx="8" fill="#A8C49A" stroke="${G}" stroke-width="2.5"/>
+    <circle cx="-22" cy="-16" r="10" fill="#F2D9B8" stroke="${G}" stroke-width="2.5"/>
+    <path d="M-32 -19a10 10 0 0 1 20 0 10 10 0 0 0-20 0z" fill="${G}"/>
+    <path d="M-26 -15.5q2.4 2 4.8 0M-19 -15.5q2.4 2 4.8 0" stroke="${G}" stroke-width="2"
+      fill="none" stroke-linecap="round"/>
+    <text x="4" y="-24" font-size="13" font-weight="800" fill="#6E6456">z</text>
+    <text x="14" y="-32" font-size="10" font-weight="800" fill="#6E6456">z</text>
+  </g>`;
+}
+
 function lukisWatak(){
   const L = el("lapisWatak"); if(!L) return;
   const senarai = [];
-  const warnaAku = S.aku===0 ? "#F2A6C0" : "#A6CDE8";
-  const warnaPsg = S.aku===0 ? "#A6CDE8" : "#F2A6C0";
+  const warnaAku = "#D96C4F", warnaPsg = "#5E8C5A";
+  const xOrang = id => AKSI[id] ? AKSI[id].x : POS[id].x;
   if(diBilik("aku")===S.bilik)
-    senarai.push({id:"aku", x:aksi&&aksi.siapa==="aku"?aksi.x:POS.aku.x, w:warnaAku, n:kuAku().nama});
+    senarai.push({id:"aku", x:xOrang("aku"), y:POS.aku.y, w:warnaAku, n:kuAku().nama});
   if(diBilik("pasangan")===S.bilik)
-    senarai.push({id:"pasangan", x:aksi&&aksi.siapa==="pasangan"?aksi.x:POS.pasangan.x, w:warnaPsg, n:kuPasangan().nama});
+    senarai.push({id:"pasangan", x:xOrang("pasangan"), y:POS.pasangan.y, w:warnaPsg, n:kuPasangan().nama});
   if(diBilik("anak")===S.bilik){
-    const tidurKatil = S.bilik==="bilikAnak" && S.fasa!=="petang"
+    const tidur = S.bilik==="bilikAnak" && S.fasa!=="petang"
       && !(S.pagi.kerja.kejut && S.pagi.kerja.kejut.siap);
-    senarai.push({id:"anak", x:tidurKatil?156:POS.anak.x, y:tidurKatil?292:POS.anak.y,
-      w:"#FAD98B", n:S.anak.nama, kecil:true, atasKatil:tidurKatil});
+    senarai.push({id:"anak", x:tidur?146:POS.anak.x, y:tidur?292:POS.anak.y,
+      w:"#EFC46A", n:S.anak.nama, kecil:true, baring:tidur});
   }
 
   L.innerHTML = senarai.map(o=>{
-    const gaya = aksi && aksi.siapa===o.id ? (aksi.jalan?"jalan":"buat") : "";
-    const tidur = o.atasKatil ? " tidur" : "";
-    return `<g class="watak ${gaya}${tidur}" data-watak="${o.id}" transform="translate(${o.x},${o.y||POS[o.id].y})">
-      <rect x="-20" y="-56" width="40" height="60" fill="transparent"/>
-      ${bentukOrang(o.w, o.kecil)}
-      ${o.atasKatil?``:`<text x="0" y="18" font-size="12" font-weight="800" fill="#5A3F4E" text-anchor="middle">${o.n}</text>`}
-      ${aksi&&aksi.siapa===o.id&&!aksi.jalan?`<circle class="cincin-bg" cx="0" cy="-62" r="11"/>
-        <circle class="cincin" id="cincinAksi" cx="0" cy="-62" r="11"
-          stroke-dasharray="69.1" stroke-dashoffset="69.1"/>`:``}
+    const A = AKSI[o.id];
+    const gaya = A ? (A.jalan?"jalan":"buat") : "";
+    const n = BARIS[o.id] ? BARIS[o.id].length : 0;
+    return `<g class="watak ${gaya}" data-watak="${o.id}" transform="translate(${o.x},${o.y})">
+      <rect x="-26" y="-62" width="52" height="70" fill="transparent"/>
+      ${o.baring ? anakBaring() : bentukOrang(o.w, o.kecil)}
+      ${o.baring?``:`<text x="0" y="19" font-size="12.5" font-weight="800" fill="#33302A"
+        text-anchor="middle" stroke="#FAF3E3" stroke-width="3.5" paint-order="stroke">${o.n}</text>`}
+      ${A && !A.jalan ? `<circle class="cincin-bg" cx="0" cy="-64" r="12"/>
+        <circle class="cincin" id="cincin-${o.id}" cx="0" cy="-64" r="12"
+          stroke-dasharray="75.4" stroke-dashoffset="75.4"/>` : ``}
+      ${n ? `<g transform="translate(20,-62)"><circle r="9" fill="#E8A33D" stroke="${G}" stroke-width="2"/>
+        <text y="4" font-size="11" font-weight="800" fill="#33302A" text-anchor="middle">${n}</text></g>` : ``}
     </g>`;
   }).join("");
   L.querySelectorAll("[data-watak]").forEach(g=>
     g.addEventListener("click", ()=> tekanWatak(g.dataset.watak)));
 }
 
-/* lencana kecil atas objek yang ada tugas */
+/* kawasan sentuh besar: jari, bukan tetikus */
+function lukisSentuh(){
+  const L = el("lapisSentuh"); if(!L) return;
+  const senarai = [...new Set(Object.values(TUGAS)
+    .filter(d=>d.fasa===(S.fasa==="pagi"?"pagi":"petang") && d.bilik===S.bilik)
+    .map(d=>d.objek))];
+  L.innerHTML = senarai.map(o=>{
+    const k = OBJ[o]; if(!k) return "";
+    return `<rect data-sentuh="${o}" x="${k.x-48}" y="${k.y-30}" width="96" height="112"
+      fill="transparent" style="cursor:pointer"/>`;
+  }).join("");
+  L.querySelectorAll("[data-sentuh]").forEach(r=>
+    r.addEventListener("click", e=> bukaMenu(r.dataset.sentuh, e)));
+}
+
 function lukisLencana(){
   const L = el("lapisLencana"); if(!L) return;
   const t = tugasDalamBilik(S.bilik);
+  const kira = {};
   L.innerHTML = t.map(x=>{
+    kira[x.objek] = (kira[x.objek]||0)+1;
+    if(kira[x.objek] > 1) return "";
     const o = OBJ[x.objek]; if(!o) return "";
-    const teks = S.fasa==="pagi" ? x.def.tempoh.toFixed(1)+"s" : (x.def.tenaga<0?"+":"−")+Math.abs(x.def.tenaga);
-    const w = teks.length*7+18;
-    return `<g class="lencana" transform="translate(${o.x},${o.y})">
-      <rect x="${-w/2}" y="-13" width="${w}" height="24"/>
+    const n = t.filter(y=>y.objek===x.objek).length;
+    const teks = n>1 ? n+" benda" : (S.fasa==="pagi" ? x.def.tempoh.toFixed(1)+"s"
+      : (x.def.tenaga<0?"+":"−")+Math.abs(x.def.tenaga));
+    const w = teks.length*7.2+20;
+    const lx = Math.max(w/2+6, Math.min(400-w/2-6, o.x));
+    return `<g class="lencana" transform="translate(${lx},${o.y})">
+      <rect x="${-w/2}" y="-14" width="${w}" height="26"/>
       <text y="4">${teks}</text></g>`;
   }).join("");
-  // sorot objek yang ada tugas
   el("svgBilik").querySelectorAll("[data-objek]").forEach(o=>{
-    const ada = t.some(x=>x.objek===o.dataset.objek);
-    o.setAttribute("class", "obj" + (ada ? " ada" : "") + (ada && S.minta ? " minta" : ""));
+    o.setAttribute("class","obj"+(t.some(x=>x.objek===o.dataset.objek)?" ada":""));
   });
 }
 
@@ -647,80 +711,96 @@ function tugasDalamBilik(bilik){
       const k = S.pagi.kerja[id];
       if(!k || k.siap || k.buat) return;
       if(def.perlu.some(p=>!(S.pagi.kerja[p]&&S.pagi.kerja[p].siap))) return;
-    } else {
-      if(!def.boleh()) return;
-      const o = S.minta ? kuPasangan() : kuAku();
-      if(o.tok<=0) return;
-    }
+    } else if(!def.boleh()) return;
     keluar.push({id, def, objek:def.objek});
   });
   return keluar;
 }
 
-/* ---------------- INTERAKSI ---------------- */
-function tekanWatak(siapa){
-  if(siapa==="anak"){
-    if(S.fasa!=="petang") return cakap(`<b>${S.anak.nama}</b> sibuk sekarang.`);
-    const o = kuAku(); if(o.tok<=0) return cakap("Awak dah habis tenaga hari ni.");
-    o.tok--; o.tenaga = had(o.tenaga-7);
-    S.anak.meter = had(S.anak.meter+12); S.statistik.mainAnak++;
-    S.anak.ingatan.push(S.hari);
-    cakap(`Awak main dengan <b>${S.anak.nama}</b> sampai dia gelak.`);
-    catat(`Main dengan ${S.anak.nama}.`); lukisSemua(); return;
-  }
-  if(siapa==="pasangan"){
-    if(S.fasa!=="petang") return;
-    S.minta = !S.minta;
-    cakap(S.minta
-      ? `Minta <b>${kuPasangan().nama}</b> tolong. Tekan benda yang awak nak dia buat.`
-      : `Batal. Awak buat sendiri.`);
-    lukisSemua(); return;
-  }
-  if(siapa==="aku" && S.minta){ S.minta=false; lukisSemua(); }
-}
-
-const TOLAK = [
-  "Aku baru balik la. Boleh tak lepas rehat kejap?",
-  "Penat sangat hari ni. Esok boleh?",
-  "Jap... aku tak larat betul.",
-  "Kenapa selalu aku?"
-];
+/* ---------------- MENU ALA SIMS ---------------- */
+const TOLAK = ["Aku baru balik la. Boleh tak lepas rehat kejap?",
+  "Penat sangat hari ni. Esok boleh?", "Jap... aku tak larat betul.", "Kenapa selalu aku?"];
 const TERIMA = ["Ok, aku buat.", "Jap aku pergi.", "Boleh.", "Aku uruskan."];
 
-function tekanObjek(objek){
-  const senarai = tugasDalamBilik(S.bilik).filter(x=>x.objek===objek);
-  if(!senarai.length) return;
-  const pilihan = senarai[0];
-  if(S.fasa==="pagi") return mulaAksi("aku", pilihan.id);
-
-  // petang
-  if(S.minta){
+function bolehBuat(siapa, idTugas){
+  const o = siapa==="aku" ? kuAku() : kuPasangan();
+  if(S.fasa==="petang" && o.tok<=0) return {ok:false, sebab:"Dah habis tenaga"};
+  if((BARIS[siapa]?BARIS[siapa].length:0) + (AKSI[siapa]?1:0) >= 3) return {ok:false, sebab:"Barisan penuh"};
+  if(siapa==="pasangan" && S.fasa==="petang"){
     const p = kuPasangan();
-    const kerelaan = p.tenaga*0.6 + S.pasangan*0.4 - S.statistik.tolakan*6;
-    if(p.tok<=0) { cakap(`<b>${p.nama}</b> dah habis tenaga malam ni.`); return; }
-    if(kerelaan < 38){
-      S.statistik.tolakan++;
-      S.pasangan = had(S.pasangan-2);
-      cakap(`<b>${p.nama}:</b> ${rawak(TOLAK)}`);
-      S.minta = false; lukisSemua(); return;
-    }
-    cakap(`<b>${p.nama}:</b> ${rawak(TERIMA)}`);
-    S.minta = false;
-    return mulaAksi("pasangan", pilihan.id);
+    const rela = p.tenaga*0.6 + S.pasangan*0.4 - S.statistik.tolakan*6;
+    if(rela < 38) return {ok:false, sebab:"Mungkin menolak", rela:true};
   }
-  return mulaAksi("aku", pilihan.id);
+  return {ok:true};
 }
 
-function mulaAksi(siapa, idTugas){
-  if(aksi) return;
-  const def = TUGAS[idTugas];
-  const sasar = (OBJ[def.objek] || {x:200}).x;
-  aksi = {siapa, tugas:idTugas, x:POS[siapa].x, sasar, jalan:true, maju:0,
-          tempoh:S.fasa==="pagi" ? def.tempoh : 1.1};
+function bukaMenu(objek, ev){
+  if(S.fasa!=="pagi" && S.fasa!=="petang") return;
+  const senarai = tugasDalamBilik(S.bilik).filter(x=>x.objek===objek);
+  const m = el("menu");
+  if(!senarai.length){ m.classList.remove("on"); return; }
+  const p = kuPasangan(), pasanganAda = diBilik("pasangan")===S.bilik || S.fasa==="pagi";
+
+  m.innerHTML = `<div class="menu-tajuk">${NAMA_OBJ[objek]||""}</div>` +
+    senarai.map(x=>{
+      const kos = S.fasa==="pagi" ? x.def.tempoh.toFixed(1)+" saat"
+        : (x.def.tenaga<0 ? "pulih "+Math.abs(x.def.tenaga)+" tenaga" : x.def.tenaga+" tenaga");
+      const a = bolehBuat("aku",x.id), b = bolehBuat("pasangan",x.id);
+      return `<div class="menu-baris">
+        <span class="mt">${x.def.nama.replace("ANAK",S.anak.nama)}<small>${kos}${x.def.kesan?" · "+x.def.kesan:""}</small></span>
+        <span class="mb">
+          <button data-t="${x.id}" data-s="aku" ${a.ok?"":"disabled"}>Saya</button>
+          ${pasanganAda?`<button data-t="${x.id}" data-s="pasangan" class="${b.rela?'ragu':''}"
+            ${b.ok||b.rela?"":"disabled"}>${p.nama}</button>`:""}
+        </span></div>`;
+    }).join("") +
+    `<button class="menu-tutup">Batal</button>`;
+
+  // letak menu berhampiran objek yang ditekan
+  const kotak = el("pentas").getBoundingClientRect();
+  const x = ev && ev.clientX ? ev.clientX - kotak.left : kotak.width/2;
+  const y = ev && ev.clientY ? ev.clientY - kotak.top : kotak.height/2;
+  m.classList.add("on");
+  const mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(kotak.width-mw-8, x-mw/2)) + "px";
+  m.style.top  = Math.max(8, Math.min(kotak.height-mh-8, y-mh-14)) + "px";
+
+  m.querySelectorAll("[data-t]").forEach(btn=> btn.onclick = ()=>{
+    tutupMenu(); hantar(btn.dataset.s, btn.dataset.t);
+  });
+  m.querySelector(".menu-tutup").onclick = tutupMenu;
+}
+function tutupMenu(){ el("menu").classList.remove("on"); }
+
+function hantar(siapa, idTugas){
+  const cek = bolehBuat(siapa, idTugas);
+  if(!cek.ok && !cek.rela) return cakap(cek.sebab);
+  if(siapa==="pasangan" && S.fasa==="petang"){
+    const p = kuPasangan();
+    const rela = p.tenaga*0.6 + S.pasangan*0.4 - S.statistik.tolakan*6;
+    if(rela < 38){
+      S.statistik.tolakan++; S.pasangan = had(S.pasangan-2);
+      cakap(`<b>${p.nama}:</b> ${rawak(TOLAK)}`); lukisSemua(); return;
+    }
+    cakap(`<b>${p.nama}:</b> ${rawak(TERIMA)}`);
+  }
   if(S.fasa==="pagi") S.pagi.kerja[idTugas].buat = true;
+  BARIS[siapa].push(idTugas);
+  if(!AKSI[siapa]) mulaSeterusnya(siapa);
+  lukisSemua(); mulaGelung();
+}
+
+function mulaSeterusnya(siapa){
+  const idTugas = BARIS[siapa].shift();
+  if(!idTugas){ AKSI[siapa] = null; return; }
+  const def = TUGAS[idTugas];
+  if(def.bilik !== (siapa==="aku" ? S.bilik : (kuPasangan().bilikSekarang||S.bilik))){
+    if(siapa==="pasangan") kuPasangan().bilikSekarang = def.bilik;
+  }
+  AKSI[siapa] = {tugas:idTugas, x:POS[siapa].x, sasar:(OBJ[def.objek]||{x:200}).x,
+    jalan:true, tunggu:0, maju:0, tempoh:S.fasa==="pagi" ? def.tempoh : 1.2};
   lukisWatak();
-  requestAnimationFrame(()=>{ aksi.x = sasar; lukisWatak(); });
-  if(!raf){ masaAkhir = performance.now(); raf = requestAnimationFrame(gelung); }
+  requestAnimationFrame(()=>{ if(AKSI[siapa]){ AKSI[siapa].x = AKSI[siapa].sasar; lukisWatak(); } });
 }
 
 /* ---------------- GELUNG ---------------- */
@@ -735,17 +815,18 @@ function gelung(now){
     const bas = el("bas"); if(bas) bas.setAttribute("transform",`translate(${pct<55?0:140},0)`);
   }
 
-  if(aksi){
-    if(aksi.jalan){
-      aksi.tunggu = (aksi.tunggu||0)+dt;
-      if(aksi.tunggu > .58){ aksi.jalan=false; aksi.tunggu=0; lukisWatak(); }
+  ["aku","pasangan"].forEach(siapa=>{
+    const A = AKSI[siapa]; if(!A) return;
+    if(A.jalan){
+      A.tunggu += dt;
+      if(A.tunggu > .6){ A.jalan=false; A.tunggu=0; lukisWatak(); }
     } else {
-      aksi.maju += dt;
-      const c = el("cincinAksi");
-      if(c) c.setAttribute("stroke-dashoffset", 69.1*(1-Math.min(1,aksi.maju/aksi.tempoh)));
-      if(aksi.maju >= aksi.tempoh) siapAksi();
+      A.maju += dt;
+      const c = el("cincin-"+siapa);
+      if(c) c.setAttribute("stroke-dashoffset", 75.4*(1-Math.min(1,A.maju/A.tempoh)));
+      if(A.maju >= A.tempoh) siapAksi(siapa);
     }
-  }
+  });
 
   if(S.fasa==="pagi" && S.pagi.jalan &&
      (S.pagi.masa<=0 || Object.values(S.pagi.kerja).every(k=>k.siap))){
@@ -754,22 +835,20 @@ function gelung(now){
   raf = requestAnimationFrame(gelung);
 }
 
-function siapAksi(){
-  const {siapa, tugas} = aksi;
+function siapAksi(siapa){
+  const A = AKSI[siapa]; const tugas = A.tugas;
   const def = TUGAS[tugas];
   const orang = siapa==="aku" ? kuAku() : kuPasangan();
-  aksi = null;
+  AKSI[siapa] = null;
 
   if(S.fasa==="pagi"){
     const k = S.pagi.kerja[tugas]; k.siap=true; k.buat=false;
     if(["mandi","baju","beg","botol"].includes(tugas)) S.pagi.pakai[tugas]=true;
     cakap(`Siap: <b>${def.nama.replace("ANAK",S.anak.nama)}</b>`);
-    // anak ikut ke bilik tugas seterusnya
-    lukisBilik(); return;
+    mulaSeterusnya(siapa); lukisSemua(); return;
   }
 
-  orang.tok--; orang.tenaga = had(orang.tenaga - def.tenaga);
-  orang.kerjaRumah++;
+  orang.tok--; orang.tenaga = had(orang.tenaga - def.tenaga); orang.kerjaRumah++;
   switch(tugas){
     case "pinggan": S.sepah.pinggan=0; cakap(`${orang.nama} basuh semua pinggan.`); break;
     case "masak": S.makanMalam=true; S.dapur--; S.sepah.pinggan=Math.min(5,S.sepah.pinggan+1);
@@ -784,8 +863,27 @@ function siapAksi(){
     case "jemur": S.bajuDiangkat=true; S.sepah.baju=0; cakap(`${orang.nama} angkat dan lipat baju.`); break;
   }
   catat(`${orang.nama}: ${def.nama}`);
-  if(!raf) raf = null;
+  mulaSeterusnya(siapa);
   lukisSemua();
+}
+
+function tekanWatak(siapa){
+  if(siapa==="anak"){
+    if(S.fasa!=="petang") return cakap(`<b>${S.anak.nama}</b> sibuk sekarang.`);
+    const o = kuAku(); if(o.tok<=0) return cakap("Awak dah habis tenaga hari ni.");
+    o.tok--; o.tenaga = had(o.tenaga-7);
+    S.anak.meter = had(S.anak.meter+12); S.statistik.mainAnak++;
+    S.anak.ingatan.push(S.hari);
+    cakap(`Awak main dengan <b>${S.anak.nama}</b> sampai dia gelak.`);
+    catat(`Main dengan ${S.anak.nama}.`); lukisSemua(); return;
+  }
+  if(siapa==="pasangan" && S.fasa==="petang"){
+    const o = kuAku(); if(o.tok<=0) return cakap("Awak dah habis tenaga.");
+    o.tok--; S.pasangan = had(S.pasangan+11); S.statistik.sembang++;
+    S.orang.forEach(x=> x.tenaga = had(x.tenaga+3));
+    cakap(`Awak dan <b>${kuPasangan().nama}</b> sembang kejap kat luar.`);
+    catat("Sembang dengan pasangan."); lukisSemua();
+  }
 }
 
 function catat(t){ S.log.unshift(t); if(S.log.length>6) S.log.pop(); }
@@ -796,6 +894,7 @@ function fasaPagi(){
   S.anakBilik="bilikAnak"; kuPasangan().bilikSekarang="bilikAnak";
   S.bilik="bilikAnak";
   S.pagi = {kerja:{}, pakai:{}, masa:0, hadMasa:0, jalan:false};
+  BARIS = {aku:[], pasangan:[]}; AKSI = {aku:null, pasangan:null}; tutupMenu();
   Object.entries(TUGAS).filter(([,d])=>d.fasa==="pagi").forEach(([id,d])=>{
     S.pagi.kerja[id] = {siap:false, buat:false};
   });
@@ -820,7 +919,7 @@ function fasaPagi(){
     return;
   }
   lukisSemua(); mulaGelung();
-  cakap(`Bas sampai sekejap lagi. Tekan benda dalam bilik untuk buat kerjanya.`);
+  cakap(`Bas sampai sekejap lagi. Tekan barang dalam bilik, pilih kerja dan siapa yang buat.`);
 }
 function mulaGelung(){ if(!raf){ masaAkhir=performance.now(); raf=requestAnimationFrame(gelung); } }
 
@@ -848,7 +947,7 @@ function habisPagi(){
 }
 
 function fasaSiang(){
-  S.fasa="siang"; lukisSemua();
+  tutupMenu(); S.fasa="siang"; lukisSemua();
   const peristiwa=[
     {t:"Mesyuarat tarik sampai pukul 1. Tak sempat makan betul.", e:o=>o.tenaga=had(o.tenaga-8)},
     {t:"Bos marah depan orang pasal benda kecil.", e:o=>o.tenaga=had(o.tenaga-12)},
@@ -890,16 +989,16 @@ function fasaSiang(){
 }
 
 function fasaPetang(){
-  S.fasa="petang"; S.minta=false;
+  S.fasa="petang"; BARIS={aku:[],pasangan:[]}; AKSI={aku:null,pasangan:null}; tutupMenu();
   S.orang.forEach(o=>{ o.tok = o.tenaga<25 ? 1 : 2; });
   S.anakBilik="ruangTamu"; kuPasangan().bilikSekarang="ruangTamu";
   S.bilik="ruangTamu";
   lukisSemua();
-  cakap(`Tekan benda dalam bilik untuk buat kerjanya. Tekan <b>${kuPasangan().nama}</b> untuk minta tolong.`);
+  cakap(`Tekan barang dalam bilik untuk pilih kerja. Awak boleh suruh <b>${kuPasangan().nama}</b> dari menu yang sama.`);
 }
 
 function fasaMalam(){
-  S.fasa="malam"; S.anakBilik="bilikAnak"; S.bilik="bilikAnak";
+  tutupMenu(); S.fasa="malam"; S.anakBilik="bilikAnak"; S.bilik="bilikAnak";
   let baris=[];
   if(!S.makanMalam){
     if(S.duit>=T.BELI_LUAR){ S.duit-=T.BELI_LUAR; S.statistik.beliLuar++;
@@ -1003,7 +1102,7 @@ function lukisBar(){
       ${n?`<span class="titik">${n}</span>`:``}${ikon(b.ikon,21)}<span>${b.nama}</span></button>`;
   }).join("");
   el("barBilik").querySelectorAll("[data-bilik]").forEach(b=>
-    b.onclick = ()=>{ if(aksi) return; S.bilik=b.dataset.bilik; lukisSemua(); });
+    b.onclick = ()=>{ tutupMenu(); S.bilik=b.dataset.bilik; lukisSemua(); });
 }
 
 function lukisBawah(){
@@ -1015,14 +1114,14 @@ function lukisBawah(){
   el("orangBaris").innerHTML =
     `<button class="kad aku" data-k="aku"><span class="nm">${a.nama} (awak)</span>
       <span class="st">${st(a)}</span>${S.fasa==="petang"?petak(a):""}</button>
-     <button class="kad ${S.minta?'minta':''}" data-k="pasangan"><span class="nm">${p.nama}</span>
-      <span class="st">${S.fasa==="petang"?(S.minta?"Tekan apa dia buat":"Tekan untuk minta tolong"):st(p)}</span>
+     <button class="kad" data-k="pasangan"><span class="nm">${p.nama}</span>
+      <span class="st">${S.fasa==="petang"?"Tekan untuk sembang":st(p)}</span>
       ${S.fasa==="petang"?petak(p):""}</button>`;
   el("orangBaris").querySelectorAll("[data-k]").forEach(b=>
     b.onclick=()=>tekanWatak(b.dataset.k));
 
   const bar=(nama,v)=>`<div class="m2">${nama}<div class="pp">${Array.from({length:5},(_,i)=>
-    `<i style="background:${v>i*20?(v>=66?'#6FAE78':v>=36?'#FAD98B':'#D9728F'):'transparent'}"></i>`).join("")}</div></div>`;
+    `<i style="background:${v>i*20?(v>=66?'#3E5641':v>=36?'#EFC46A':'#C87F2A'):'transparent'}"></i>`).join("")}</div></div>`;
   el("meter2").innerHTML = bar("Pasangan",S.pasangan)+bar(S.anak.nama,S.anak.meter);
 
   const btn = el("btnFasa");
